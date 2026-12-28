@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ginásio</title>
+<meta name="description" content="Registo pessoal de treinos, peso corporal e progressões. Os dados ficam só neste dispositivo.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ginásio">
+<meta name="theme-color" content="#060912">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<!-- Ícone: SVG inline para os browsers; o iOS só aceita PNG no ecrã principal, por isso vai também em PNG (gerado do mesmo SVG). -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2314171c'/%3E%3Crect x='14' y='83' width='152' height='14' rx='5' fill='%23f5f3ee'/%3E%3Crect x='50' y='38' width='22' height='104' rx='8' fill='%23338ced'/%3E%3Crect x='108' y='38' width='22' height='104' rx='8' fill='%23338ced'/%3E%3Crect x='30' y='54' width='16' height='72' rx='7' fill='%23ffc83d'/%3E%3Crect x='134' y='54' width='16' height='72' rx='7' fill='%23ffc83d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAtKADAAQAAAABAAAAtAAAAABW1ZZ5AAAI9klEQVR4Ae2dTWhcVRSA76RJTdM0tfQfCk11pWiLCytxoVgXdlEpFHHnQgmICtlI7cJNt1rcBFSEoAtXFikIQelCiyCEUiQ0WNxY0uAi0BIKSZqUJkzsSVWa9N3JzL3vvjfnvO9CoXPn3vPO+c7XmTs/TGu79h5YcQwIGCHQYaQOyoDAKgGERgRTBBDaVDspBqFxwBQBhDbVTopBaBwwRQChTbWTYhAaB0wRQGhT7aQYhMYBUwQQ2lQ7KQahccAUAYQ21U6KQWgcMEUAoU21k2IQGgdMEUBoU+2kGITGAVMEENpUOykGoXHAFAGENtVOikFoHDBFAKFNtZNiEBoHTBFAaFPtpBiExgFTBBDaVDspBqFxwBQBhDbVTopBaBwwRQChTbWTYhAaB0wRQGhT7aQYhMYBUwQQ2lQ7KQahccAUAYQ21U6K6bSKoGvnk6738CnX3T/gOvv2u47NPZml1u8tuOXZaXf3xpibn7jglmauZ65r18mq1Nks/5q5/9ato9PteOW02/bcm65Wa+0JaGWl7ubGz7vbl845V19ulmE566pSZ4t0bQl9v8l73vjCbTn4QosY1i5fnLrsbn7/fvtKXZU617alqVubenr7zja1UsGiHcfOuN6njkdn2vX4AdfRvd3dnfwtOlaKAFWpM4Rda8/JIVcoaI+cJeWYkdeQWBKz3UZV6gzlbkZoeQHY6pm5ETSJJTHbbVSlzlDuZoSWdzPyHilixuaYIqcUMWPrDN1vRmh5ay7vkSJmbI4pckoRM7bO0P1mhPa9zxwKRvaliBmTT6qc2rHOUE5mhA4FwD5bBBDaVj8rXw1CV14BWwAQ2lY/K18NQldeAVsAENpWPytfDUJXXgFbANri+9A7+zrc4Ik+99rzPe7Q/i7Xu+XBv7P5xbqbnF5yF68suJHRWTczW7dFX0k1mvpTutAnBnrc8NBut63n0ScLEfvZJx5b/fPu69vd0PAtNzq2oEQDG2lq68+jFhXYB4H19Zk9mTKvT0OEl7Wyh1EMAY39KU1oeRqTR+ZardZ0d2St7JG9jLQEtPanNDPkzJx1zNioTbJH9jLSEtDan9KEPn40/OggLx4ZaQlo7U9pQvfv6wruiLwTwkhLQGt/ShP6v7fmQtoSszfkelXcE8M4Zm8s69KEjk2c/RDIIoDQWVSYU0sAodW2jsSzCCB0FhXm1BJAaLWtI/EsAgidRYU5tQQQWm3rSDyLAEJnUWFOLQGEVts6Es8igNBZVJhTSwCh1baOxLMIIHQWFebUEkBota0j8SwCCJ1FhTm1BBBabetIPIsAQmdRYU4tAYRW2zoSzyKA0FlUmFNLAKHVto7EswggdBYV5tQSQGi1rSPxLALRv2336rGX3eDbb7kjh59xW7e28HsZ105m5dP03NRfE2vWvvTVyprbed1Yf5284obGKazOnPvTqN47dxbc1Yk/3Mg337qff/m10dIN74sS+qMPh9wH7w1ueBEWQKARAXkgfHHg6Oqfz78ccZ9+NtxoecP7go8c8siMzA3ZcmcAAXFK3AodwULLMYMBgRQEYtwKFlrOzAwIpCAQ41aw0C29AExRNTHNEohxK1hoszQpTDUBhFbdPpJfTwCh1xPhtmoCwULLm+EMCKQgEONWsNDyyQ4DAikIxLgVLLR8TMmAQAoCMW4FCy2fucvHlAwI5ElAnIr5PkfUdznkM/ffx6+GfTkpTwrEUk0gzy8n1XbtPZDma2obIL71w6ENVjS+e/fJyTULDp6+uuZ2Xjemzh3JK1QucYqqM+/+5FJ8E0GCjxxNxGYJBAongNCFI+eCKQkgdEq6xC6cAEIXjpwLpiSA0CnpErtwAghdOHIumJIAQqekS+zCCSB04ci5YEoCCJ2SLrELJ4DQhSPngikJIHRKusQunABCF46cC6YkgNAp6RK7cAIIXThyLpiSAEKnpEvswgkgdOHIuWBKAgidki6xCyeA0IUj54IpCSB0SrrELpwAQheOnAumJIDQKekSu3ACpQk9v1gPLjZmb/BFK7YxhnHM3ljMpQk9Ob0UnHvM3uCLVmxjDOOYvbGYSxP64pXwH3uM2RsLrCr7YxjH7I3lW5rQI6Ozbm6h9WOH7JG9jLQEtPanNKFnZutuaPiWW1lp/oebZK3skb2MtAS09qc0oaUdo2ML7p1Pbjb1SC2PzLJW9jCKIaCxP1E/1pgHVoE2du1vN3iizx0/2uP693W53i0P/p3Jq2V5gSFnMnkK5JE5D+KtxdDWn9J+rLE1rBuvLupHDDfOJO2KqtQZSrHUI0do0uyDgI8AQvvIMK+SAEKrbBtJ+wggtI8M8yoJILTKtpG0jwBC+8gwr5IAQqtsG0n7CJgRun4v/08QU8T0NaLZ+RQ5pYjZbD15rzMj9PLsdN5sXIqYsUmmyClFzNg6Q/ebEfrujbFQBt59KWJ6L9bkHSlyShGzyXJyX2ZG6PmJC/e/uZfft/AklsRst1GVOkO5mxF6aea6mxs/H8rhkX0SS2K226hKnaHczQgtAG5fOucWpy6Hsvh/n8SQWO06qlJnCP9NPb19Z0M2tuWe+8eEO3/+5Dq6t7vN+552tVqtpTTlmDE3/p2b+fFj5+rLLe0tdHFV6gyAaubro+tr79r5pOs9fMp19w+4zr79rmNzz/olq7flLSt5lS8vjOR82o7HjMzE/52sSp2NGDx8n1mhHy6Sv1eHgKkzdHXaRqU+AgjtI8O8SgIIrbJtJO0jgNA+MsyrJIDQKttG0j4CCO0jw7xKAgitsm0k7SOA0D4yzKskgNAq20bSPgII7SPDvEoCCK2ybSTtI4DQPjLMqySA0CrbRtI+AgjtI8O8SgIIrbJtJO0jgNA+MsyrJIDQKttG0j4CCO0jw7xKAgitsm0k7SOA0D4yzKskgNAq20bSPgII7SPDvEoCCK2ybSTtI4DQPjLMqySA0CrbRtI+AgjtI8O8SgIIrbJtJO0jgNA+MsyrJIDQKttG0j4CCO0jw7xKAgitsm0k7SOA0D4yzKskgNAq20bSPgII7SPDvEoCCK2ybSTtI4DQPjLMqySA0CrbRtI+Av8AKsY2FBfCKLwAAAAASUVORK5CYII=">
+<style>
+/* ==========================================================================
+   Vidro sobre cor. Cada cor tem um papel fixo:
+   azul elétrico = ação e seleção, verde = série feita, dourado = recorde e
+   descanso, violeta = evolução dos exercícios, vermelho = apagar.
+   As rotinas usam as cores .h-* só como identidade.
+
+   Desempenho no iPhone: o blur a sério fica nas superfícies que flutuam sobre
+   conteúdo (navegação, temporizador, folhas, cabeçalho, avisos) e nos cartões de
+   rotina. Os restantes cartões são translúcidos sem blur: por trás só têm o
+   gradiente do fundo, por isso o resultado é igual e o scroll fica leve.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --bg: #060912;
+  --surface: rgba(255, 255, 255, .055);
+  --raised: rgba(255, 255, 255, .085);
+  --press: rgba(255, 255, 255, .16);
+  --well: rgba(2, 6, 18, .45);
+  --line: rgba(255, 255, 255, .12);
+  --ink: #f6f8fc;
+  --ink-2: #dbe2ec;
+  --ink-3: #c3ccd9;
+  --accent: #38bdf8;
+  --accent-ink: #8bdcff;
+  --done: #34d399;
+  --pr: #fbbf24;
+  --violet: #a78bfa;
+  --red-ink: #ff9d9b;
+  --on-light: #04121f;
+  --shine: inset 0 1px 0 rgba(255, 255, 255, .1);
+  --r: 22px;
+  --r-s: 14px;
+  --nav-h: 64px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --nav-b: max(14px, calc(var(--safe-b) - 4px));
+  --dock: calc(var(--nav-h) + var(--nav-b));
+  --pad-x: max(14px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --ios: cubic-bezier(.32, .72, 0, 1);
+  --spring: cubic-bezier(.3, 1.35, .5, 1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.h-sky { --h: 56, 189, 248; --hi: #a3e4ff; }
+.h-violet { --h: 167, 139, 250; --hi: #d9cfff; }
+.h-lime { --h: 163, 230, 53; --hi: #c8f27c; }
+.h-pink { --h: 244, 114, 182; --hi: #ffc6e3; }
+.h-orange { --h: 251, 146, 60; --hi: #ffd0a6; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.locked { overflow: hidden; }
+body {
+  margin: 0; min-height: 100dvh; color: var(--ink);
+  font: 16px/1.4 var(--font); -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none;
+}
+/* Fundo: camada fixa própria (background-attachment: fixed falha no iOS). Parado de propósito,
+   para o blur por cima não ter de ser recalculado a cada fotograma. */
+body::before {
+  content: ""; position: fixed; inset: -12vh -8vw min(-12vh, -130px); z-index: -1; pointer-events: none; transform: translateZ(0);
+  background:
+    radial-gradient(62vmax 46vmax at 6% 8%, rgba(37, 99, 235, .46), rgba(37, 99, 235, 0) 70%),
+    radial-gradient(44vmax 42vmax at 104% 30%, rgba(139, 92, 246, .38), rgba(139, 92, 246, 0) 70%),
+    radial-gradient(50vmax 38vmax at 92% 98%, rgba(6, 182, 212, .32), rgba(6, 182, 212, 0) 70%),
+    radial-gradient(40vmax 34vmax at -4% 78%, rgba(132, 204, 22, .17), rgba(132, 204, 22, 0) 70%),
+    radial-gradient(70vmax 40vmax at 45% 52%, rgba(49, 46, 129, .34), rgba(49, 46, 129, 0) 75%),
+    var(--bg);
+}
+/* Esbate o conteúdo que passa por baixo da navegação flutuante. Prolonga-se 160px para baixo do ecrã,
+   porque o Safari do iOS mostra a página por trás da barra de endereço. */
+body::after {
+  content: ""; position: fixed; inset: auto 0 -160px; height: calc(var(--dock) + 182px); z-index: 38; pointer-events: none; transform: translateZ(0);
+  background: linear-gradient(to top, rgba(6, 9, 18, .88) calc(164px + var(--dock) * .2), rgba(6, 9, 18, 0));
+}
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .28s var(--spring), background-color .15s, box-shadow .2s;
+}
+button:active:not(:disabled) { transform: scale(.97); transition-duration: .07s; }
+.icon-btn:active:not(:disabled), .check:active:not(:disabled) { transform: scale(.9); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Estrutura ---------- */
+.statusbar { position: fixed; inset: 0 0 auto; height: calc(var(--safe-t) * 1.25); background: rgba(9, 14, 28, .42); z-index: 30; pointer-events: none; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+body:has(.live) .statusbar { height: var(--safe-t); background: rgba(9, 14, 28, .6); -webkit-mask-image: none; mask-image: none; }
+#app { max-width: 560px; margin: 0 auto; padding: calc(var(--safe-t) + 14px) var(--pad-x) calc(var(--dock) + 28px); }
+body.resting #app { padding-bottom: calc(var(--dock) + 118px); }
+h1 { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 14px; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.2; font-weight: 750; letter-spacing: -.01em; }
+h3 { font-size: 18px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+.sub { color: var(--ink-2); font-size: 15px; }
+.hint { color: var(--ink-3); font-size: 14px; }
+.section { margin-top: 28px; }
+.section > h2 { margin-bottom: 12px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.row { display: flex; gap: 10px; align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .04)); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 16px; box-shadow: var(--shine), 0 12px 32px rgba(2, 6, 20, .28);
+}
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+
+/* Entrada dos cartões ao mudar de separador ou secção */
+#app.enter .card, #app.enter .tiles, #app.enter .list, #app.enter h1 { animation: rise .42s var(--ios) both; }
+#app.enter .stack > :nth-child(2) { animation-delay: .04s; }
+#app.enter .stack > :nth-child(3) { animation-delay: .08s; }
+#app.enter .stack > :nth-child(n + 4) { animation-delay: .12s; }
+
+/* ---------- Navegação flutuante ---------- */
+nav.tabs {
+  position: fixed; left: 14px; right: 14px; bottom: var(--nav-b); z-index: 40; max-width: 420px; height: var(--nav-h); margin: 0 auto;
+  border-radius: 32px; background: rgba(17, 24, 42, .66); border: 1px solid rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 14px 36px rgba(0, 0, 0, .5);
+}
+nav.tabs div { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); height: 100%; padding: 5px; }
+nav.tabs .glide {
+  position: absolute; inset: 5px auto 5px 5px; width: calc((100% - 10px) / 3); border-radius: 26px;
+  transform: translateX(calc(var(--tab, 0) * 100%)); transition: transform .5s cubic-bezier(.3, 1.2, .4, 1);
+  background: linear-gradient(180deg, rgba(56, 189, 248, .36), rgba(56, 189, 248, .14));
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .5), inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 24px rgba(56, 189, 248, .3);
+}
+nav.tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 650; color: var(--ink-2); position: relative; border-radius: 26px; }
+nav.tabs .i { width: 25px; height: 25px; }
+nav.tabs button[aria-current="page"] { color: #fff; }
+nav.tabs button[aria-current="page"] .i { stroke-width: 2.5; animation: hop .45s var(--spring); }
+@keyframes hop { 40% { transform: translateY(-3px) scale(1.1); } }
+nav.tabs .dot { position: absolute; top: 7px; left: calc(50% + 13px); width: 10px; height: 10px; border-radius: 50%; background: var(--done); box-shadow: 0 0 10px var(--done); }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 18px;
+  border-radius: 16px; background-color: rgba(255, 255, 255, .1); color: var(--ink); font-weight: 650; font-size: 17px; text-align: center; line-height: 1.2;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13), var(--shine);
+}
+.btn:active { background-color: var(--press); }
+.btn.main {
+  color: var(--on-light); font-weight: 700; background: linear-gradient(180deg, #6fd3ff, #38bdf8 45%, #22b8ee);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 8px 24px rgba(56, 189, 248, .3);
+}
+.btn.main:active { background: linear-gradient(180deg, #4cc5fb, #1ea9e6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 3px 12px rgba(56, 189, 248, .35); }
+.btn.danger { color: #fff; background: linear-gradient(180deg, #dc2626, #b91c1c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 24px rgba(220, 38, 38, .3); }
+.btn.danger:active { background: #a31616; }
+.btn.quiet { background: transparent; color: var(--ink-2); box-shadow: none; }
+.btn.quiet:active { background: var(--raised); }
+.btn.quiet.red { color: var(--red-ink); }
+.btn.wide { width: 100%; }
+.btn.slim { min-height: 44px; font-size: 15px; padding: 0 14px; border-radius: 13px; }
+.icon-btn { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 15px; color: var(--ink-2); }
+.icon-btn.bg { background: rgba(255, 255, 255, .1); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13), var(--shine); }
+.icon-btn:active { background: var(--press); }
+.icon-btn:disabled { opacity: .3; }
+
+/* ---------- Campos ---------- */
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label, .field > .lbl { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.in {
+  width: 100%; min-width: 0; min-height: 52px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .16);
+  background-color: var(--well); font-size: 17px; -webkit-appearance: none; appearance: none; transition: border-color .15s, box-shadow .2s;
+}
+.in::placeholder { color: var(--ink-3); opacity: 1; }
+.in:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(56, 189, 248, .25); }
+.in.bad { border-color: var(--red-ink); }
+input[type="date"].in { text-align: left; }
+input[type="date"].in::-webkit-date-and-time-value { text-align: left; }
+textarea.in { resize: vertical; min-height: 84px; }
+select.in {
+  padding-right: 40px; background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238bdcff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.search { position: relative; }
+.search .i { position: absolute; left: 14px; top: 15px; color: var(--ink-3); pointer-events: none; }
+.search .in { padding-left: 46px; }
+.search .in::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+/* Seletor: o destaque é um ::before, animado entre opções em Motion.seg() */
+.seg { position: relative; isolation: isolate; display: flex; gap: 4px; background: var(--well); border-radius: 16px; padding: 4px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.seg button { position: relative; flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 12px; font-weight: 600; font-size: 15px; color: var(--ink-2); padding: 0 4px; }
+.seg button[aria-pressed="true"] { color: #fff; }
+.seg button[aria-pressed="true"]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, .4), rgba(56, 189, 248, .2)); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .65), 0 2px 14px rgba(56, 189, 248, .22);
+}
+
+.stepper { display: grid; grid-template-columns: 60px minmax(0, 1fr) 60px; align-items: stretch; background: var(--well); border-radius: 16px; border: 1px solid rgba(255, 255, 255, .16); overflow: hidden; transition: border-color .15s, box-shadow .2s; }
+.stepper button { min-height: 60px; display: grid; place-items: center; color: var(--accent-ink); }
+.stepper button:active { background: rgba(56, 189, 248, .22); }
+.stepper .i { width: 26px; height: 26px; stroke-width: 2.7; }
+.stepper input { width: 100%; min-width: 0; border: 0; background: none; text-align: center; font: 700 30px/1 var(--num); font-variant-numeric: tabular-nums; padding: 0; border-radius: 0; }
+.stepper input::placeholder { color: var(--ink-3); opacity: 1; font-weight: 600; }
+.stepper input:focus { outline: none; }
+.stepper:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 20px rgba(56, 189, 248, .25); }
+
+/* ---------- Avisos ---------- */
+.notice { display: flex; gap: 12px; align-items: center; border-radius: var(--r); padding: 12px 12px 12px 16px; background: rgba(56, 189, 248, .1); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .32); font-size: 15px; margin-bottom: 14px; }
+.notice.warn { background: rgba(220, 38, 38, .2); box-shadow: inset 0 0 0 1.5px var(--red-ink); }
+#toasts { position: fixed; left: 0; right: 0; bottom: calc(var(--dock) + 14px); z-index: 60; display: grid; gap: 8px; justify-items: center; padding: 0 14px; pointer-events: none; }
+body.resting > #toasts { bottom: calc(var(--dock) + 104px); }
+dialog #toasts { bottom: auto; top: calc(var(--safe-t) + 12px); }
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: 520px; padding: 12px 18px; border-radius: 22px; font-weight: 600; font-size: 15px;
+  color: var(--ink); background: rgba(34, 44, 70, .82); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), var(--shine), 0 12px 34px rgba(0, 0, 0, .5); animation: toast .42s var(--spring);
+}
+/* O recorde desce do topo, como uma notificação: em baixo taparia «Concluir série» */
+.toast.pr { position: fixed; top: calc(var(--safe-t) + 8px); left: 8px; right: 8px; margin: 0 auto; pointer-events: none; animation: drop .55s var(--spring); color: #231500; background: linear-gradient(135deg, #fde68a, #fbbf24 55%, #f59e0b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 10px 40px rgba(251, 191, 36, .45); }
+.toast.pr .i { width: 28px; height: 28px; animation: cheer .7s .15s var(--spring); }
+.toast.err { background: #b91c1c; color: #fff; }
+.toast button { font-weight: 750; color: var(--accent-ink); min-height: 36px; padding: 0 6px; }
+.toast.err button { color: #fff; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes toast { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-110%) scale(.94); } }
+@keyframes cheer { 25% { transform: rotate(-16deg) scale(1.25); } 60% { transform: rotate(12deg) scale(1.15); } }
+
+/* ---------- Folhas (diálogos) ----------
+   O vidro está num ::before: um backdrop-filter no próprio <dialog> prenderia lá dentro
+   os avisos com position: fixed. A entrada usa só transform, porque opacity desliga o blur. */
+dialog.sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: calc(100dvh - var(--safe-t) - 24px); background: transparent; color: var(--ink); border-radius: 30px 30px 0 0; overflow: hidden; }
+dialog.sheet::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(180deg, rgba(30, 40, 68, .78), rgba(16, 22, 40, .84));
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+dialog.sheet[open] { display: flex; flex-direction: column; animation: sheet-in .46s var(--ios); }
+dialog.sheet.full { height: calc(100dvh - var(--safe-t) - 24px); }
+dialog.sheet:focus { outline: none; }
+dialog::backdrop { background: rgba(3, 6, 16, .55); animation: fade .3s ease-out; }
+/* Cópia visual que desliza para fora depois de a folha já estar fechada */
+dialog.sheet.leaving { display: flex; flex-direction: column; position: fixed; inset: auto 0 0; z-index: 75; pointer-events: none; animation: sheet-out .3s cubic-bezier(.4, 0, .8, .6) forwards; }
+.scrim { position: fixed; inset: 0; z-index: 74; pointer-events: none; background: rgba(3, 6, 16, .55); animation: fade .3s ease-in reverse forwards; }
+@keyframes sheet-in { from { transform: translateY(105%); } }
+@keyframes sheet-out { from { transform: translateY(var(--from, 0)); } to { transform: translateY(105%); } }
+@keyframes fade { from { opacity: 0; } }
+.sheet > header { position: relative; display: flex; align-items: center; gap: 8px; padding: 20px 10px 8px 20px; touch-action: none; }
+.sheet > header::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: rgba(255, 255, 255, .34); }
+.sheet > header h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sheet > header .icon-btn { width: 40px; height: 40px; margin: 4px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.sheet > header .icon-btn .i { width: 19px; height: 19px; stroke-width: 2.6; }
+.sheet-body { padding: 4px 20px 16px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; flex: 1 1 auto; min-height: 0; display: grid; gap: 16px; align-content: start; }
+.sheet-body > * { min-width: 0; }
+.sheet > footer { padding: 12px 20px calc(14px + var(--safe-b)); display: grid; gap: 8px; border-top: 1px solid var(--line); }
+.menu { display: grid; gap: 2px; }
+.menu button { display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 0 12px; border-radius: 14px; font-size: 17px; font-weight: 600; text-align: left; }
+.menu button:active { background: var(--press); }
+.menu button.red { color: var(--red-ink); }
+
+/* Menu de opções ao estilo action sheet do iPhone: dois blocos de vidro soltos */
+dialog.sheet.action { width: calc(100% - 20px); max-width: 440px; margin-bottom: max(10px, var(--safe-b)); border-radius: 0; overflow: visible; gap: 8px; }
+dialog.sheet.action.leaving { bottom: 0; }
+dialog.sheet.action::before { content: none; }
+.as-group, .as-cancel { border-radius: 24px; background: rgba(36, 46, 74, .72); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), inset 0 1px 0 rgba(255, 255, 255, .16), 0 16px 44px rgba(0, 0, 0, .4); }
+.as-group { overflow: hidden; }
+.as-group h2 { padding: 14px 20px 12px; text-align: center; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.as-group .menu { gap: 0; }
+.as-group .menu button { flex-direction: row-reverse; justify-content: space-between; min-height: 58px; padding: 0 20px; border-radius: 0; font-size: 18px; border-top: 1px solid var(--line); }
+.as-group .menu button:active { transform: none; }
+.as-group .menu .i { color: var(--accent-ink); }
+.as-group .menu .red .i { color: inherit; }
+.as-cancel { min-height: 58px; font-size: 18px; font-weight: 700; color: var(--accent-ink); }
+.as-cancel:active { background: rgba(60, 74, 110, .85); }
+
+/* ---------- Treino ---------- */
+.routine { display: grid; gap: 14px; position: relative; border-color: rgba(var(--h), .28);
+  background: radial-gradient(120% 90% at 0 0, rgba(var(--h), .16), rgba(var(--h), 0) 60%), rgba(255, 255, 255, .05);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+.routine .exs { color: var(--ink-2); font-size: 15px; }
+.mono { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font: 800 23px/1 var(--num); color: #07101d; background: linear-gradient(160deg, var(--hi), rgb(var(--h)) 70%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 6px 18px rgba(var(--h), .32); }
+.mono.s { width: 34px; height: 34px; border-radius: 11px; font-size: 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 650; padding: 3px 9px; border-radius: 10px; background: rgba(255, 255, 255, .1); color: var(--ink-2); white-space: nowrap; }
+.tag .i { width: 14px; height: 14px; }
+.tag.hue { color: var(--hi); background: rgba(var(--h), .17); box-shadow: inset 0 0 0 1px rgba(var(--h), .32); }
+.tag.pr { font-size: 12px; font-weight: 750; color: #231500; background: linear-gradient(135deg, #fde68a, #fbbf24 60%); box-shadow: 0 0 14px rgba(251, 191, 36, .35); }
+.empty { text-align: center; padding: 28px 20px; display: grid; gap: 12px; justify-items: center; }
+.empty .btn { width: 100%; }
+
+.live {
+  position: sticky; top: var(--safe-t); z-index: 20; margin: -14px calc(var(--pad-x) * -1) 14px; padding: 14px var(--pad-x) 12px; border-radius: 0 0 24px 24px;
+  background: rgba(9, 14, 28, .6); box-shadow: 0 1px 0 rgba(255, 255, 255, .12), 0 12px 28px rgba(0, 0, 0, .28);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+}
+.live h1 { font-size: 25px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live .meta { color: var(--ink-2); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Barra carregada: um disco por série, agrupados por exercício */
+.bar { display: flex; gap: 7px; align-items: center; height: 26px; margin-top: 10px; position: relative; }
+.bar::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .16); }
+.bar span { display: flex; gap: 2px; flex: 1 1 0; position: relative; justify-content: center; align-items: center; }
+.bar i { flex: 0 1 9px; min-width: 2px; height: 14px; border-radius: 3px; background: #1b2438; box-shadow: inset 0 0 0 1.5px #75829a; }
+.bar i.on { background: var(--done); box-shadow: 0 0 8px rgba(52, 211, 153, .5); height: 22px; }
+.bar i.pr { background: var(--pr); box-shadow: 0 0 10px rgba(251, 191, 36, .7); height: 26px; }
+
+.ex-h { display: flex; gap: 6px; align-items: flex-start; margin: -4px -8px 0 0; }
+.ex-h > .grow { padding-top: 8px; }
+.ref { font-size: 14px; color: var(--ink-2); margin-top: 6px; display: grid; gap: 2px; }
+.ref b { color: var(--ink); font-weight: 650; }
+.sets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 12px 0 10px; }
+.set { position: relative; display: flex; align-items: stretch; background: var(--raised); border-radius: var(--r-s); min-height: 54px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.set.done { background: rgba(52, 211, 153, .13); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .3); }
+.set.has-pr { background: rgba(251, 191, 36, .14); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .42); }
+.set > .open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0 4px 0 14px; text-align: left; border-radius: var(--r-s); }
+.set .n { color: var(--ink-3); font-weight: 650; width: 14px; }
+.set .vals { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 0; }
+.set .v { font: 700 19px/1.1 var(--num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.set .v.ghost { color: var(--ink-3); font-weight: 600; }
+.set .e { color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.set .e:empty { display: none; }
+.check { width: 58px; flex: none; display: grid; place-items: center; }
+.check span { width: 32px; height: 32px; border-radius: 11px; box-shadow: inset 0 0 0 2px #8492aa; display: grid; place-items: center; color: transparent; }
+.check[aria-checked="true"] span { background: linear-gradient(180deg, #6ee7b7, #34d399 60%); box-shadow: 0 0 14px rgba(52, 211, 153, .45); color: #032018; }
+.check.pop span { animation: pop .5s var(--spring); }
+.check .i { stroke-width: 3.2; }
+@keyframes pop { 0% { transform: scale(.4); } 55% { transform: scale(1.2); } }
+.panel {
+  border-radius: 20px; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; scroll-margin: calc(var(--safe-t) + 178px) 0 calc(var(--dock) + 88px);
+  background: linear-gradient(180deg, rgba(56, 189, 248, .13), rgba(56, 189, 248, .05)); box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, .6), 0 0 28px rgba(56, 189, 248, .14);
+}
+.panel .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; }
+.panel .top .icon-btn { width: 44px; height: 44px; margin: -4px; }
+.panel .last { font-size: 14px; color: var(--ink-2); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.panel .last b { color: var(--ink); font: 700 17px/1.3 var(--num); }
+.panel .last .best b { color: var(--pr); }
+.pair { display: grid; gap: 10px; }
+.pair .field { grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; }
+.pair .field label { font-size: 15px; }
+.effort { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; align-items: center; }
+.effort .lbl { font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.done-btn { min-height: 60px; font-size: 18px; border-radius: 18px; }
+.box { width: 26px; height: 26px; border-radius: 8px; box-shadow: inset 0 0 0 2.5px currentColor; display: grid; place-items: center; }
+
+/* Recorde: brilho na linha, reflexo a passar e um estalar de partículas (Motion.pr) */
+.set.pr-hit { z-index: 2; animation: pr-glow 1.7s ease-out; }
+.set.pr-hit::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0) 65%) no-repeat 160% 0 / 250% 100%; animation: sheen .9s .1s ease-in-out; }
+@keyframes pr-glow { 0% { transform: scale(.96); box-shadow: 0 0 0 0 rgba(251, 191, 36, .9); } 25% { transform: scale(1.03); box-shadow: 0 0 0 3px rgba(251, 191, 36, .9), 0 0 44px rgba(251, 191, 36, .6); } 100% { transform: none; box-shadow: 0 0 0 1px rgba(251, 191, 36, .42), 0 0 0 rgba(251, 191, 36, 0); } }
+@keyframes sheen { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+.burst { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 3; }
+.burst i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 2px; }
+.burst i:nth-child(3n) { border-radius: 50%; }
+
+/* ---------- Descanso ---------- */
+#rest { position: fixed; left: 0; right: 0; bottom: calc(var(--dock) + 10px); z-index: 45; padding: 0 14px; }
+#rest > div {
+  max-width: 532px; margin: 0 auto; border-radius: 24px; padding: 11px 11px 13px 18px; display: flex; align-items: center; gap: 8px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(120, 82, 8, .58), rgba(38, 32, 30, .66)); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .42), inset 0 1px 0 rgba(255, 255, 255, .18), 0 14px 36px rgba(0, 0, 0, .5);
+}
+#rest .fill { position: absolute; inset: auto 0 0 0; height: 4px; background: linear-gradient(90deg, #f59e0b, #fde68a); transform-origin: left; transition: transform .25s linear; }
+#rest .t { font: 750 32px/1 var(--num); font-variant-numeric: tabular-nums; color: #ffd45e; }
+#rest .l { font-size: 13px; color: #ece4d2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }
+#rest .btn { background: rgba(255, 255, 255, .15); min-height: 52px; padding: 0 12px; font-size: 16px; }
+#rest .btn:active { background: rgba(255, 255, 255, .28); }
+#rest.over > div { background: linear-gradient(135deg, #fde68a, #fbbf24 50%, #f59e0b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 0 44px rgba(251, 191, 36, .45); }
+#rest.over .t, #rest.over .l { color: #231500; }
+#rest.over .btn { background: #231500; color: #fff; }
+#rest.over .adj, #rest.over .fill { display: none; }
+#rest.ring > div { animation: pulse .5s ease-in-out 6 alternate; }
+@keyframes pulse { to { transform: scale(1.03); } }
+#flash { position: fixed; inset: 0; z-index: 70; pointer-events: none; box-shadow: inset 0 0 0 8px var(--pr), inset 0 0 90px rgba(251, 191, 36, .75); animation: flash 1.8s ease-out forwards; }
+@keyframes flash { 0%, 40%, 80% { opacity: 1; } 20%, 60%, 100% { opacity: 0; } }
+
+/* ---------- Peso & progresso ---------- */
+.tiles { display: grid; grid-template-columns: 1.12fr 1fr 1fr; gap: 8px; }
+.tile { background: linear-gradient(165deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .045)); border: 1px solid var(--line); border-radius: 18px; padding: 12px 10px 12px 12px; min-width: 0; box-shadow: var(--shine); }
+.tile dt { font-size: 13px; color: var(--ink-2); line-height: 1.25; }
+.tile dd { font: 700 21px/1.15 var(--num); margin-top: 4px; letter-spacing: -.01em; white-space: nowrap; }
+.tile dd small { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.tile .hint { font-size: 12px; margin-top: 3px; line-height: 1.25; }
+.tile.key { background: linear-gradient(150deg, rgba(56, 189, 248, .3), rgba(56, 189, 248, .08)); border-color: rgba(56, 189, 248, .42); }
+.tile.gold { background: linear-gradient(150deg, rgba(251, 191, 36, .22), rgba(251, 191, 36, .05)); border-color: rgba(251, 191, 36, .38); }
+.wform { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wform .full { grid-column: 1 / -1; }
+.chart { height: 260px; position: relative; margin: 8px -6px 0; }
+.chart canvas { touch-action: pan-y; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 16px; height: 4px; border-radius: 2px; background: var(--accent); }
+.legend i.pt { width: 8px; height: 8px; border-radius: 50%; background: #b6c0d1; }
+#x-legend i { background: var(--violet); }
+#x-legend i.best { width: 10px; height: 10px; border-radius: 50%; background: var(--pr); box-shadow: 0 0 8px var(--pr); }
+.off { height: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; color: var(--ink-2); font-size: 15px; padding: 0 16px; }
+.list { background: linear-gradient(165deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .04)); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.list > li + li { border-top: 1px solid var(--line); }
+.list button.item { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 10px 16px; text-align: left; }
+.list button.item:active { background: var(--press); }
+.list .big { font: 700 19px/1.2 var(--num); white-space: nowrap; }
+.sess { display: grid; gap: 8px; width: 100%; text-align: left; }
+.sess:active { background: var(--press); }
+.sess .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: var(--ink-2); font-size: 15px; }
+.detail { display: grid; gap: 4px; }
+.detail li { display: flex; align-items: center; gap: 10px; min-height: 34px; }
+.detail .v { font: 650 17px/1.2 var(--num); font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 6px; text-align: right; border-top: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+thead th { border-top: 0; color: var(--ink-2); font-weight: 600; font-size: 14px; }
+tbody th { font-weight: 600; }
+details summary { min-height: 44px; display: flex; align-items: center; color: var(--accent-ink); font-weight: 600; font-size: 15px; cursor: pointer; }
+details summary::marker, details summary::-webkit-details-marker { display: none; content: ""; }
+
+/* ---------- Dados ---------- */
+.pref { display: grid; gap: 8px; }
+.pref + .pref { margin-top: 18px; }
+.switch { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; text-align: left; }
+.switch .track { width: 54px; height: 32px; border-radius: 16px; background: rgba(255, 255, 255, .22); padding: 3px; flex: none; transition: background-color .2s; }
+.switch .track::after { content: ""; display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); transition: transform .3s var(--spring); }
+.switch[aria-checked="true"] .track { background: #12a571; }
+.switch[aria-checked="true"] .track::after { transform: translateX(22px); }
+.meter { height: 10px; border-radius: 5px; background: var(--well); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); overflow: hidden; margin: 10px 0 8px; }
+.meter i { display: block; height: 100%; min-width: 6px; background: linear-gradient(90deg, #38bdf8, #a78bfa); border-radius: 5px; }
+.meter i.high { background: var(--red-ink); }
+.item-card { background: var(--raised); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); border-radius: 16px; display: flex; align-items: stretch; }
+.item-card .open { flex: 1; min-width: 0; padding: 12px 4px 12px 14px; text-align: left; }
+.item-card strong { display: block; font-weight: 650; overflow-wrap: anywhere; }
+.item-card .icon-btn { align-self: center; width: 44px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 44px; padding: 0 16px; border-radius: 22px; color: var(--hi); background: rgba(var(--h), .17); box-shadow: inset 0 0 0 1px rgba(var(--h), .36); font-weight: 650; font-size: 15px; }
+.chips button:active { background: rgba(var(--h), .34); }
+
+@media (max-width: 350px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .tiles .tile:first-child { grid-column: 1 / -1; }
+  #rest .l { display: none; }
+  #rest .t { font-size: 28px; }
+  #rest .btn { padding: 0 10px; font-size: 15px; }
+  .stepper { grid-template-columns: 48px minmax(0, 1fr) 48px; }
+  .stepper input { font-size: 25px; }
+  .effort .seg button { font-size: 13px; padding: 0; }
+  .wform { grid-template-columns: minmax(0, 1fr); }
+}
+/* Ecrãs baixos (iPhone SE): a série aberta tem de caber entre o cabeçalho e o temporizador */
+@media (max-height: 740px) {
+  :root { --nav-h: 58px; }
+  .live { padding-top: 10px; padding-bottom: 8px; }
+  .bar { margin-top: 6px; }
+  .panel { gap: 9px; padding: 10px 12px 12px; scroll-margin: calc(var(--safe-t) + 104px) 0 calc(var(--dock) + 84px); scroll-margin-top: calc(var(--safe-t) + clamp(104px, 100dvh - 540px, 168px)); }
+  .panel .top { min-height: 32px; }
+  .panel .stepper button { min-height: 52px; }
+  .done-btn { min-height: 56px; }
+  .pair { gap: 8px; }
+}
+/* A escrever no iPhone, o Safari empurra os elementos fixos para cima do teclado: a barra e o temporizador
+   tapariam os campos. Saem enquanto se escreve e voltam quando o teclado fecha (o descanso continua a contar). */
+nav.tabs, #rest { transition: opacity .2s, visibility .2s; }
+@media (hover: none) and (pointer: coarse) {
+  body:has(#app :is(input:not([type="date"]), textarea):focus) :is(nav.tabs, #rest) { opacity: 0; visibility: hidden; pointer-events: none; }
+  body:has(#app :is(input:not([type="date"]), textarea):focus)::after { opacity: 0; }
+}
+@media (hover: hover) { .btn:hover, .icon-btn:hover { filter: brightness(1.1); } }
+/* Sem blur (browser antigo) ou com «Reduzir transparência»: superfícies opacas, mesma leitura. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  nav.tabs, .live, .statusbar, .toast:not(.pr):not(.err), .as-group, .as-cancel, dialog.sheet::before { background: #151d32; }
+  #rest:not(.over) > div { background: #3a2c10; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  nav.tabs, .live, .statusbar, .toast:not(.pr):not(.err), .as-group, .as-cancel, dialog.sheet::before { background: #151d32; }
+  #rest:not(.over) > div { background: #3a2c10; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+  button:active:not(:disabled) { transform: none; }
+  #flash { animation: none !important; opacity: 1; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M9 12h6M7 6.5v11M17 6.5v11M4 9v6M20 9v6M2 12h2M20 12h2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3.5 3L20 7"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 5H4.5c0 3 1.2 4.8 3.7 5M16 5h3.5c0 3-1.2 4.8-3.7 5M12 14v4M8.5 20.5h7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.500 5v9A1.500 1.500 0 0 0 5 15.500h.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.500-6.500z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4"/></symbol>
+</svg>
+
+<div class="statusbar" aria-hidden="true"></div>
+<main id="app"></main>
+<div id="rest" role="timer" aria-label="Descanso" hidden>
+  <div>
+    <div class="grow"><div class="t" id="rest-t">0:00</div><div class="l" id="rest-l"></div></div>
+    <button class="btn adj" data-act="rest-adj" data-d="-15" aria-label="Tirar 15 segundos">−15</button>
+    <button class="btn adj" data-act="rest-adj" data-d="15" aria-label="Juntar 15 segundos">+15</button>
+    <button class="btn" data-act="rest-stop" id="rest-x">Saltar</button>
+    <div class="fill" id="rest-f"></div>
+  </div>
+</div>
+<nav class="tabs" aria-label="Navegação principal"><div><span class="glide" aria-hidden="true"></span>
+  <button data-act="tab" data-tab="treino"><svg class="i" aria-hidden="true"><use href="#i-dumbbell"/></svg>Treino<span class="dot" id="nav-dot" hidden><span class="sr">treino em curso</span></span></button>
+  <button data-act="tab" data-tab="progresso"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Progresso</button>
+  <button data-act="tab" data-tab="dados"><svg class="i" aria-hidden="true"><use href="#i-data"/></svg>Dados</button>
+</div></nav>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Esta aplicação precisa de JavaScript para funcionar.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+
+/* ==========================================================================
+   1. UTILITÁRIOS
+   ========================================================================== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ESC[c]);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const clone = v => JSON.parse(JSON.stringify(v));
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+const round2 = n => Math.round(n * 100) / 100;
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+const plural = (n, one, many) => `${fmt(n, 0)} ${n === 1 ? one : many}`;
+const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+/* Números em formato português; aceita vírgula ou ponto na escrita. */
+const FMT = [0, 1, 2].map(d => new Intl.NumberFormat('pt-PT', { maximumFractionDigits: d }));
+const FMT1 = new Intl.NumberFormat('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmt = (n, d = 2) => FMT[d].format(n);
+const fmtKg = n => FMT1.format(n);
+const signed = n => { const r = Math.round(n * 10) / 10; return r === 0 ? '0,0' : (r > 0 ? '+' : '−') + fmtKg(Math.abs(r)); };
+const plain = n => String(round2(n)).replace('.', ',');
+function parseNum(s) {
+  const t = String(s ?? '').replace(/\s/g, '').replace(',', '.');
+  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? round2(parseFloat(t)) : null;
+}
+const parseReps = s => /^\d{1,4}$/.test(String(s ?? '').trim()) ? parseInt(s, 10) : null;
+
+/* Datas: guardadas como AAAA-MM-DD no fuso local (nunca via toISOString, que é UTC). */
+const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MONTH = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const WEEKDAY = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const pad = n => String(n).padStart(2, '0');
+const isoDay = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parts = iso => iso.split('-').map(Number);
+const dayNum = iso => { const [y, m, d] = parts(iso); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+const dayIso = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const validDay = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && s >= '1990-01-01' && s <= '2100-01-01' && dayIso(dayNum(s)) === s;
+const fmtDay = iso => { const [y, m, d] = parts(iso); return `${d} ${MON[m - 1]}${y === new Date().getFullYear() ? '' : ' ' + y}`; };
+const fmtDayLong = iso => { const [y, m, d] = parts(iso); return `${WEEKDAY[new Date(y, m - 1, d).getDay()]}, ${d} de ${MONTH[m - 1]} de ${y}`; };
+function ago(iso) {
+  const n = dayNum(isoDay()) - dayNum(iso);
+  return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : n < 14 ? `há ${n} dias` : n < 60 ? `há ${Math.round(n / 7)} semanas` : `há ${Math.round(n / 30)} meses`;
+}
+const clock = sec => { const s = Math.max(0, Math.floor(sec)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`; };
+const fmtDur = sec => { const m = Math.round(sec / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${pad(m % 60)}`; };
+const fmtRest = s => s === 0 ? 'Sem descanso' : s < 60 || s % 60 ? (s < 120 ? `${s} s` : clock(s)) : `${s / 60} min`;
+
+/* ==========================================================================
+   2. DADOS: modelo, validação e armazenamento
+   ========================================================================== */
+const SCHEMA = 1;
+const APP_ID = 'registo-ginasio';
+const KEY = 'ginasio:dados', DRAFT_KEY = 'ginasio:rascunho', BROKEN_KEY = 'ginasio:danificado';
+const QUOTA = 5 * 1024 * 1024; // limite habitual do Safari
+const DEFAULTS = { rest: 90, sound: true, wake: true, effort: 'rir', step: 2.5, lastBackup: null };
+const emptyState = () => ({ schema: SCHEMA, exercises: [], routines: [], sessions: [], weights: [], settings: { ...DEFAULTS } });
+
+/* Tudo o que vem de fora (localStorage ou ficheiro) passa por aqui antes de ser usado. */
+const Clean = {
+  id: v => typeof v === 'string' && /^[\w-]{1,48}$/.test(v) ? v : null,
+  num: (v, min, max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max ? round2(v) : null,
+  text: (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '',
+  arr: v => Array.isArray(v) ? v : [],
+  rest: v => Clean.num(v, 0, 900),
+  settings(raw) {
+    const s = { ...DEFAULTS }, r = raw && typeof raw === 'object' ? raw : {};
+    s.rest = Clean.rest(r.rest) ?? s.rest;
+    s.step = Clean.num(r.step, 0.25, 20) ?? s.step;
+    if (typeof r.sound === 'boolean') s.sound = r.sound;
+    if (typeof r.wake === 'boolean') s.wake = r.wake;
+    if (['rir', 'rpe', 'off'].includes(r.effort)) s.effort = r.effort;
+    if (validDay(r.lastBackup)) s.lastBackup = r.lastBackup;
+    return s;
+  },
+  /* Devolve { state, dropped, exMap }: registos inválidos são ignorados e contados. */
+  state(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('formato');
+    if (typeof raw.schema === 'number' && raw.schema > SCHEMA) throw new Error('versao');
+    const out = emptyState(), exMap = new Map(), byName = new Map(), used = new Set();
+    let dropped = 0;
+    const demo = (o, r) => { if (r.demo === true) o.demo = true; return o; };
+    const isObj = r => r && typeof r === 'object';
+    for (const r of Clean.arr(raw.exercises)) {
+      const id = isObj(r) && Clean.id(r.id), name = isObj(r) && Clean.text(r.name, 60);
+      if (!id || !name || exMap.has(id)) { dropped++; continue; }
+      const same = byName.get(norm(name));
+      if (same) { exMap.set(id, same); continue; }
+      exMap.set(id, id); byName.set(norm(name), id);
+      out.exercises.push(demo({ id, name }, r));
+    }
+    for (const r of Clean.arr(raw.routines)) {
+      const id = isObj(r) && Clean.id(r.id), name = isObj(r) && Clean.text(r.name, 40);
+      if (!id || !name || used.has(id)) { dropped++; continue; }
+      used.add(id);
+      const items = [];
+      for (const it of Clean.arr(r.items)) {
+        const exId = isObj(it) && exMap.get(it.exId);
+        if (!exId) { dropped++; continue; }
+        items.push({ exId, sets: Math.round(Clean.num(it.sets, 1, 20) ?? 3), reps: Clean.text(it.reps, 12), rest: Clean.rest(it.rest) });
+      }
+      out.routines.push(demo({ id, name, items }, r));
+    }
+    for (const r of Clean.arr(raw.sessions)) {
+      const id = isObj(r) && Clean.id(r.id), start = isObj(r) && Clean.num(r.start, 6e11, 41e11);
+      if (!id || !start || used.has(id)) { dropped++; continue; }
+      const entries = [];
+      for (const en of Clean.arr(r.entries)) {
+        const exId = isObj(en) && exMap.get(en.exId);
+        if (!exId) { dropped++; continue; }
+        const sets = [];
+        for (const s of Clean.arr(en.sets)) {
+          const w = isObj(s) ? Clean.num(s.w, 0, 1000) : null, reps = isObj(s) ? Clean.num(s.r, 1, 1000) : null;
+          if (w === null || reps === null || !Number.isInteger(reps)) { dropped++; continue; }
+          sets.push({ w, r: reps, rir: Clean.num(s.rir, 0, 10) });
+        }
+        if (sets.length) entries.push({ exId, sets });
+      }
+      if (!entries.length) { dropped++; continue; }
+      used.add(id);
+      out.sessions.push(demo({
+        id, rid: Clean.id(r.rid), name: Clean.text(r.name, 40) || 'Treino', start, date: validDay(r.date) ? r.date : isoDay(new Date(start)),
+        dur: Math.round(Clean.num(r.dur, 0, 86400) ?? 0), note: Clean.text(r.note, 500), entries
+      }, r));
+    }
+    const days = new Map();
+    for (const r of Clean.arr(raw.weights)) {
+      const kg = isObj(r) ? Clean.num(r.kg, 20, 400) : null;
+      if (kg === null || !validDay(r.date)) { dropped++; continue; }
+      if (days.has(r.date)) dropped++;
+      days.set(r.date, demo({ date: r.date, kg, note: Clean.text(r.note, 120) }, r));
+    }
+    out.weights = [...days.values()];
+    out.settings = Clean.settings(raw.settings);
+    sortState(out);
+    return { state: out, dropped, exMap };
+  },
+  /* Exercícios que faltem em «target» são recriados a partir do nome guardado no próprio rascunho. */
+  draft(raw, exMap, target) {
+    if (!raw || typeof raw !== 'object') return null;
+    const start = Clean.num(raw.start, 6e11, 41e11);
+    if (!start) return null;
+    const d = { id: Clean.id(raw.id) || uid(), rid: Clean.id(raw.rid), name: Clean.text(raw.name, 40) || 'Treino', start, lastAct: Clean.num(raw.lastAct, 6e11, 41e11), note: Clean.text(raw.note, 500), entries: [], timer: null };
+    for (const en of Clean.arr(raw.entries)) {
+      if (!en || typeof en !== 'object') continue;
+      let exId = exMap.get(en.exId);
+      const id = Clean.id(en.exId), name = Clean.text(en.name, 60);
+      if (!exId && id && name) {
+        exId = target.exercises.find(x => norm(x.name) === norm(name))?.id;
+        if (!exId) { target.exercises.push({ id, name }); exId = id; }
+        exMap.set(id, exId);
+      }
+      if (!exId) continue;
+      d.entries.push({
+        exId, reps: Clean.text(en.reps, 12), rest: Clean.rest(en.rest),
+        sets: Clean.arr(en.sets).filter(s => s && typeof s === 'object').map(s => ({ w: Clean.text(s.w, 8), r: Clean.text(s.r, 5), rir: Clean.num(s.rir, 0, 10), done: s.done === true }))
+      });
+    }
+    const t = raw.timer;
+    if (t && Clean.num(t.end, 6e11, 41e11) && Clean.num(t.dur, 1, 3600)) d.timer = { end: t.end, dur: t.dur, label: Clean.text(t.label, 60), rang: t.rang === true };
+    return d;
+  }
+};
+function sortState(s) {
+  s.sessions.sort((a, b) => a.start - b.start);
+  s.weights.sort((a, b) => a.date < b.date ? -1 : 1);
+}
+
+/* localStorage com captura de erros: bloqueado, cheio ou danificado nunca parte a app. */
+const Disk = {
+  problem: null, // null | 'blocked' | 'full'
+  get(k) { try { return localStorage.getItem(k); } catch { this.problem = 'blocked'; return null; } },
+  set(k, v) {
+    try { localStorage.setItem(k, v); if (this.problem) { this.problem = null; paintNotices(); } return true; }
+    catch (e) {
+      const full = e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014);
+      this.problem = full ? 'full' : 'blocked'; paintNotices(); return false;
+    }
+  },
+  del(k) { try { localStorage.removeItem(k); } catch { /* sem acesso */ } },
+  bytes() {
+    let n = 0;
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || '').length; } } catch { /* sem acesso */ }
+    return n * 2;
+  }
+};
+
+let state = emptyState();
+let draft = null; // treino em curso, guardado numa chave própria a cada alteração
+let _index = null;
+
+/* «Anular» repõe uma cópia anterior: deixa de ser oferecido assim que há uma alteração mais recente. */
+const dropUndo = () => $$('#toasts .undo').forEach(t => t.remove());
+function commit() { dropUndo(); _index = null; sortState(state); return Disk.set(KEY, JSON.stringify(state)); }
+function saveDraft() { dropUndo(); return draft ? Disk.set(DRAFT_KEY, JSON.stringify({ ...draft, entries: draft.entries.map(en => ({ ...en, name: exName(en.exId) })) })) : (Disk.del(DRAFT_KEY), true); }
+
+function loadAll() {
+  _index = null; state = emptyState(); draft = null;
+  let exMap = new Map();
+  const raw = Disk.get(KEY);
+  if (raw) {
+    try {
+      const res = Clean.state(JSON.parse(raw));
+      state = res.state; exMap = res.exMap;
+      if (res.dropped) keepBroken(raw);
+    } catch (e) { console.warn('Dados locais ilegíveis; cópia guardada à parte.', e.message); keepBroken(raw); }
+  }
+  const rawDraft = Disk.get(DRAFT_KEY);
+  if (rawDraft) {
+    try { draft = Clean.draft(JSON.parse(rawDraft), exMap, state); _index = null; } catch { keepBroken(rawDraft); }
+  }
+}
+function keepBroken(raw) { if (!Disk.get(BROKEN_KEY)) Disk.set(BROKEN_KEY, raw); }
+
+const isEmpty = () => !state.routines.length && !state.sessions.length && !state.weights.length;
+const hasDemo = () => [state.routines, state.sessions, state.weights].some(l => l.some(x => x.demo));
+const exName = id => index().names.get(id) || 'Exercício';
+function ensureExercise(name) {
+  const found = state.exercises.find(x => norm(x.name) === norm(name));
+  if (found) return found.id;
+  const x = { id: uid(), name: name.trim().slice(0, 60) };
+  state.exercises.push(x); _index = null;
+  return x.id;
+}
+
+/* ==========================================================================
+   3. CÁLCULOS: 1RM, recordes, histórico por exercício, médias de peso
+   ========================================================================== */
+const EPS = 1e-6;
+/* Epley: 1RM = peso × (1 + reps / 30). Com 1 repetição, o 1RM é o próprio peso. */
+const e1rm = (w, r) => w <= 0 || r <= 0 ? 0 : r === 1 ? w : w * (1 + r / 30);
+
+/* Percorre séries por ordem, atualiza as melhores marcas e assinala recordes.
+   Só conta como recorde se o exercício já tinha registos num treino anterior. */
+function scan(entries, best, hadBefore, date, onPR) {
+  for (const en of entries) for (const s of en.sets) {
+    const b = best.get(en.exId) || { load: null, rm: null }, rm = e1rm(s.w, s.r);
+    const pr = { load: !!b.load && s.w > b.load.w + EPS, rm: !!b.rm && rm > b.rm.v + EPS };
+    if (hadBefore(en.exId) && (pr.load || pr.rm)) onPR(s, pr, en.exId);
+    if (!b.load || s.w > b.load.w + EPS || (Math.abs(s.w - b.load.w) <= EPS && s.r > b.load.r)) b.load = { w: s.w, r: s.r, date };
+    if (!b.rm || rm > b.rm.v + EPS) b.rm = { v: rm, w: s.w, r: s.r, date };
+    best.set(en.exId, b);
+  }
+}
+/* Índice derivado (em cache até ao próximo commit). */
+function index() {
+  if (_index) return _index;
+  const names = new Map(state.exercises.map(x => [x.id, x.name]));
+  const hist = new Map(), best = new Map(), prs = new Map();
+  for (const s of [...state.sessions].sort((a, b) => a.start - b.start)) {
+    const before = new Set(best.keys());
+    scan(s.entries, best, id => before.has(id), s.date, (set, pr) => prs.set(set, pr));
+    const perEx = new Map();
+    for (const en of s.entries) perEx.set(en.exId, [...(perEx.get(en.exId) || []), ...en.sets]);
+    for (const [id, sets] of perEx) {
+      const top = sets.reduce((a, x) => e1rm(x.w, x.r) > e1rm(a.w, a.r) ? x : a);
+      if (!hist.has(id)) hist.set(id, []);
+      hist.get(id).push({
+        sid: s.id, date: s.date, sets, top, max: Math.max(...sets.map(x => x.w)), rm: e1rm(top.w, top.r),
+        vol: sets.reduce((v, x) => v + x.w * x.r, 0), reps: Math.max(...sets.map(x => x.r))
+      });
+    }
+  }
+  return _index = { names, hist, best, prs };
+}
+const lastHist = exId => (index().hist.get(exId) || []).at(-1) || null;
+
+function readSet(st) {
+  const w = parseNum(st.w), r = parseReps(st.r);
+  return w !== null && w <= 1000 && r !== null && r >= 1 && r <= 1000 ? { w, r, rir: st.rir ?? null } : null;
+}
+/* Recordes e melhores marcas do treino em curso, comparados com tudo o que está guardado. */
+const draftPRs = () => draftMarks().prs;
+function draftMarks(d = draft) {
+  const best = new Map([...index().best].map(([k, v]) => [k, { ...v }])), before = new Set(best.keys()), prs = new Map();
+  const entries = d.entries.map(en => ({ exId: en.exId, sets: en.sets.filter(s => s.done).map(s => { const v = readSet(s); return v && { ...v, ref: s }; }).filter(Boolean) }));
+  scan(entries, best, id => before.has(id), isoDay(), (s, pr, exId) => prs.set(s.ref, { ...pr, exId, w: s.w, r: s.r }));
+  return { prs, best };
+}
+function totals(entries) {
+  let sets = 0, vol = 0;
+  for (const en of entries) for (const s of en.sets) { sets++; vol += s.w * s.r; }
+  return { sets, vol };
+}
+/* Média móvel: média dos registos dos 7 dias de calendário que terminam em cada data. */
+function weightSeries() {
+  const a = state.weights.map(w => ({ ...w, n: dayNum(w.date) }));
+  let from = 0;
+  return a.map((w, i) => { while (a[from].n < w.n - 6) from++; return { ...w, avg: mean(a.slice(from, i + 1).map(x => x.kg)) }; });
+}
+function weightStats() {
+  const a = weightSeries(), last = a.at(-1);
+  if (!last) return null;
+  const prev = a.filter(w => w.n >= last.n - 13 && w.n <= last.n - 7);
+  return { last, avg: last.avg, change: prev.length ? last.avg - mean(prev.map(w => w.kg)) : null };
+}
+
+/* ==========================================================================
+   4. COMPONENTES: folhas, confirmações, avisos
+   ========================================================================== */
+/* Movimento: só efeitos visuais, nunca altera dados. Respeita «Reduzir movimento». */
+const Motion = {
+  ease: 'cubic-bezier(.3, 1.2, .4, 1)',
+  calm: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+  /* Cartões a entrar ao mudar de separador ('tab') ou de secção ('sub') */
+  enter(kind) {
+    const app = $('#app');
+    clearTimeout(this.timer); app.classList.remove('enter', 'sub'); void app.offsetWidth;
+    app.classList.add('enter'); app.classList.toggle('sub', kind === 'sub');
+    this.timer = setTimeout(() => app.classList.remove('enter', 'sub'), 600);
+  },
+  /* Destaque do seletor desliza da opção anterior para a nova, mesmo que o ecrã tenha sido redesenhado */
+  seg(from, to) {
+    if (!from || !to || this.calm()) return;
+    const dx = from.left - to.getBoundingClientRect().left;
+    if (dx) to.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 380, easing: this.ease, pseudoElement: '::before' });
+  },
+  /* A folha já fechou para a app; isto é só a imagem dela a deslizar para fora */
+  leave(el, from) {
+    if (this.calm()) return el.remove();
+    const host = topSheet()?.el || document.body, body = $('.sheet-body', el), y = body ? body.scrollTop : 0, scrim = document.createElement('div');
+    scrim.className = 'scrim';
+    el.inert = true; el.setAttribute('aria-hidden', 'true'); el.removeAttribute('aria-labelledby');
+    $$('[id]', el).forEach(n => n.removeAttribute('id'));
+    el.style.setProperty('--from', `${from}px`);
+    host.append(scrim, el);
+    if (body) body.scrollTop = y;
+    el.classList.add('leaving');
+    setTimeout(() => { scrim.remove(); el.remove(); }, 300);
+  },
+  /* Arrastar o cabeçalho para baixo fecha a folha, como no iOS */
+  drag(api) {
+    const bar = $('header', api.el), st = api.el.style;
+    let y0 = null, t0 = 0, dy = 0;
+    bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; t0 = e.timeStamp; dy = 0; st.transition = 'none'; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); st.transform = dy ? `translateY(${dy}px)` : ''; });
+    const end = e => {
+      if (y0 === null) return;
+      const go = e.type === 'pointerup' && (dy > 110 || (dy > 60 && dy / (e.timeStamp - t0) > .6));
+      y0 = null; st.transition = 'transform .32s cubic-bezier(.32, .72, 0, 1)'; st.transform = '';
+      if (go) { api.from = dy; api.tryClose(); api.from = 0; }
+    };
+    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  },
+  /* Festejo de um recorde na linha da série */
+  pr(row) {
+    if (!row) return;
+    row.classList.add('pr-hit');
+    if (this.calm()) return;
+    const tag = $('.tag.pr', row), a = row.getBoundingClientRect(), b = (tag || row).getBoundingClientRect(), box = document.createElement('div');
+    box.className = 'burst'; box.setAttribute('aria-hidden', 'true');
+    box.style.left = `${b.left - a.left + b.width / 2}px`; box.style.top = `${b.top - a.top + b.height / 2}px`;
+    const colors = ['#fbbf24', '#fde68a', '#38bdf8', '#a78bfa', '#a3e635'], n = 22;
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('i'), ang = (i + Math.random() * .6) / n * Math.PI * 2, d = 46 + Math.random() * 74, x = Math.cos(ang) * d, y = Math.sin(ang) * d;
+      p.style.background = colors[i % colors.length]; box.append(p);
+      p.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: `translate(${x}px, ${y}px) rotate(${ang * 90}deg)`, opacity: 1, offset: .55 }, { transform: `translate(${x * 1.15}px, ${y + 46}px) rotate(${ang * 200}deg) scale(.3)`, opacity: 0 }], { duration: 850 + Math.random() * 450, easing: 'cubic-bezier(.15, .7, .3, 1)', fill: 'forwards' });
+    }
+    row.append(box); setTimeout(() => box.remove(), 1400);
+  }
+};
+
+const sheets = [];
+const topSheet = () => sheets.at(-1);
+function placeToasts() { (topSheet()?.el || document.body).append($('#toasts')); }
+
+function openSheet({ title, body = '', foot = '', full = false, guard = null, action = false }) {
+  const el = document.createElement('dialog');
+  el.className = 'sheet' + (full ? ' full' : '') + (action ? ' action' : '');
+  el.tabIndex = -1;
+  const tid = 't' + uid();
+  el.setAttribute('aria-labelledby', tid);
+  el.innerHTML = action ? `<div class="as-group"><h2 id="${tid}">${esc(title)}</h2>${body}</div><button class="as-cancel" data-act="sheet-close">Cancelar</button>` : `<header><h2 id="${tid}">${esc(title)}</h2><button class="icon-btn" data-act="sheet-close" aria-label="Fechar">${icon('close')}</button></header>
+    <div class="sheet-body">${body}</div>${foot ? `<footer>${foot}</footer>` : ''}`;
+  let resolve;
+  const api = {
+    el, body: () => $('.sheet-body', el), done: new Promise(r => { resolve = r; }), closed: false,
+    close(value) {
+      if (api.closed) return;
+      api.closed = true;
+      sheets.splice(sheets.indexOf(api), 1);
+      placeToasts(); el.close(); Motion.leave(el, api.from || 0);
+      document.documentElement.classList.toggle('locked', sheets.length > 0);
+      resolve(value);
+    },
+    async tryClose() { if (!guard || await guard()) api.close(); }
+  };
+  el.addEventListener('cancel', e => { e.preventDefault(); api.tryClose(); });
+  const shown = performance.now(); // um toque duplo não deve fechar a folha enquanto ela ainda sobe
+  el.addEventListener('click', e => { if (e.target === el && performance.now() - shown > 450) api.tryClose(); });
+  document.body.append(el);
+  $$('#toasts .toast').filter(t => !$('button', t)).forEach(t => t.remove());
+  sheets.push(api);
+  if (!action) Motion.drag(api);
+  el.showModal(); el.focus();
+  placeToasts();
+  document.documentElement.classList.add('locked');
+  return api;
+}
+const confirmSheet = ({ title, text, yes, no = 'Cancelar', danger = false, flip = false }) => {
+  const a = `<button class="btn wide ${danger ? 'danger' : 'main'}" data-act="sheet-val" data-val="yes">${esc(yes)}</button>`;
+  const b = `<button class="btn wide" data-act="sheet-val" data-val="no">${esc(no)}</button>`;
+  return openSheet({ title, body: `<p class="sub">${text}</p>`, foot: flip ? b + a : a + b }).done.then(v => v === 'yes');
+};
+const menuSheet = (title, items) => {
+  const list = items.filter(Boolean);
+  return openSheet({ title, action: true, body: `<div class="menu">${list.map((it, i) => `<button class="${it.danger ? 'red' : ''}" data-act="sheet-val" data-val="${i}">${icon(it.icon)}${esc(it.label)}</button>`).join('')}</div>` })
+    .done.then(v => { if (v !== undefined) list[+v].run(); });
+};
+function toast(msg, { kind = '', undo = null, ic = '', ms = undo ? 7000 : 3200 } = {}) {
+  const host = $('#toasts');
+  placeToasts();
+  while (host.children.length > 1) host.firstChild.remove();
+  const t = document.createElement('div');
+  t.className = `toast ${kind} ${undo ? 'undo' : ''}`;
+  t.innerHTML = `${ic ? icon(ic) : ''}<span>${esc(msg)}</span>${undo ? '<button>Anular</button>' : ''}`;
+  if (undo) $('button', t).addEventListener('click', () => { t.remove(); undo(); });
+  host.append(t);
+  setTimeout(() => t.remove(), ms);
+}
+const clearToasts = () => { $('#toasts').replaceChildren(); };
+
+const seg = (name, options, value, label) => `<div class="seg" role="group" aria-label="${esc(label)}">${options.map(([v, l]) =>
+  `<button data-act="seg" data-name="${name}" data-val="${esc(v)}" aria-pressed="${String(v) === String(value)}">${esc(l)}</button>`).join('')}</div>`;
+const switchHTML = (name, label, on) => `<button class="switch" role="switch" aria-checked="${on}" data-act="toggle" data-name="${name}"><span class="grow">${label}</span><span class="track"></span></button>`;
+
+/* ==========================================================================
+   5. DESCANSO: temporizador, som e ecrã ligado
+   ========================================================================== */
+const Sound = {
+  ctx: null,
+  /* O iOS só deixa tocar som depois de um toque: o contexto é criado/retomado em cada clique. */
+  unlock() {
+    if (!state.settings.sound) return;
+    try {
+      if (!this.ctx) {
+        if (navigator.audioSession) navigator.audioSession.type = 'transient'; // não corta a música
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+    } catch { this.ctx = null; }
+  },
+  beep() {
+    if (!state.settings.sound || !this.ctx) return;
+    try {
+      const t0 = this.ctx.currentTime + .03;
+      [[880, 0], [880, .24], [1318, .48]].forEach(([f, at], i) => {
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain(), len = i === 2 ? .5 : .16;
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001, t0 + at);
+        g.gain.exponentialRampToValueAtTime(.7, t0 + at + .015);
+        g.gain.exponentialRampToValueAtTime(.0001, t0 + at + len);
+        o.connect(g).connect(this.ctx.destination);
+        o.start(t0 + at); o.stop(t0 + at + len + .02);
+      });
+    } catch { /* sem som: fica o aviso visual */ }
+  }
+};
+/* O fim é guardado como hora absoluta: resiste a recarregar a página ou bloquear o ecrã. */
+const Rest = {
+  start(sec, label) { if (!draft || !sec) return; draft.timer = { end: Date.now() + sec * 1000, dur: sec, label, rang: false }; saveDraft(); this.tick(); },
+  stop() { if (draft) { draft.timer = null; saveDraft(); } this.tick(); },
+  adjust(d) {
+    const t = draft?.timer; if (!t) return;
+    t.end += d * 1000; t.dur = Math.max(t.dur + d, 1); saveDraft(); this.tick();
+  },
+  tick() {
+    const box = $('#rest'), t = draft?.timer;
+    if (box.hidden === !!t) { box.hidden = !t; document.body.classList.toggle('resting', !!t); }
+    if (!t) return;
+    const left = t.end - Date.now(), over = left <= 0;
+    if (over && !t.rang) { t.rang = true; saveDraft(); this.ring(-left); }
+    if (left < -6e5) return this.stop();
+    box.classList.toggle('over', over);
+    if (!over) box.classList.remove('ring');
+    $('#rest-t').textContent = over ? '+' + clock(-left / 1000) : clock(Math.ceil(left / 1000));
+    $('#rest-l').textContent = over ? 'Descanso terminado' : t.label;
+    $('#rest-x').textContent = over ? 'Fechar' : 'Saltar';
+    $('#rest-f').style.transform = `scaleX(${Math.max(0, Math.min(1, left / (t.dur * 1000)))})`;
+  },
+  ring(late) {
+    $('#rest').classList.add('ring');
+    if (late > 20000) return; // voltou muito depois: chega o aviso amarelo
+    Sound.beep();
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([200, 100, 200]); // Android; o iOS não vibra pela web
+    this.flash();
+  },
+  flash() {
+    $('#flash')?.remove();
+    const f = document.createElement('div'); f.id = 'flash';
+    (topSheet()?.el || document.body).append(f);
+    setTimeout(() => f.remove(), 1900);
+  }
+};
+const Wake = {
+  lock: null, busy: false,
+  async sync() {
+    const want = !!draft && state.settings.wake && document.visibilityState === 'visible';
+    if (this.busy || !navigator.wakeLock) return;
+    this.busy = true;
+    try {
+      if (want && !this.lock) { this.lock = await navigator.wakeLock.request('screen'); this.lock.addEventListener('release', () => { this.lock = null; }); }
+      else if (!want && this.lock) await this.lock.release();
+    } catch { this.lock = null; }
+    this.busy = false;
+  }
+};
+
+/* ==========================================================================
+   6. SÉRIES: editor partilhado pelo treino em curso e pela edição do histórico
+   ========================================================================== */
+const ui = {
+  tab: 'treino', scroll: {}, sub: 'peso', period: '90', metric: 'max', exId: null, query: '', shown: 20, allWeights: false,
+  cur: undefined, // série aberta { e, s }; undefined = escolher a primeira por fazer
+  w: { date: isoDay(), kg: '', note: '' }
+};
+const ctxs = {
+  draft: {
+    live: true,
+    get entries() { return draft.entries; },
+    get cur() { return ui.cur; }, set cur(v) { ui.cur = v; },
+    save: () => saveDraft(), paint: () => render(),
+    snapshot() { const j = JSON.stringify(draft), c = ui.cur; return () => { draft = JSON.parse(j); ui.cur = c; saveDraft(); render(); }; }
+  },
+  edit: null
+};
+const ctxOf = el => ctxs[el.closest('[data-ctx]').dataset.ctx];
+const blankSet = () => ({ w: '', r: '', rir: null, done: false });
+
+function firstOpen(entries, from = 0) {
+  for (let k = 0; k < entries.length; k++) {
+    const e = (from + k) % entries.length, s = entries[e].sets.findIndex(x => !x.done);
+    if (s >= 0) return { e, s };
+  }
+  return null;
+}
+/* Referência para a série i: a mesma série do último treino ou, sem histórico, a anterior deste treino. */
+function ghost(en, i) {
+  const last = lastHist(en.exId);
+  if (last) return { ...last.sets[Math.min(i, last.sets.length - 1)], from: 'last' };
+  for (let k = i - 1; k >= 0; k--) { const v = readSet(en.sets[k]); if (v) return { ...v, from: 'prev' }; }
+  return null;
+}
+/* Sugestão para campos vazios: segue o último treino, mas se hoje mudaste a carga continua com a de hoje. */
+function suggest(en, i) {
+  for (let k = i - 1; k >= 0; k--) {
+    const now = en.sets[k].done && readSet(en.sets[k]);
+    if (now) { const was = ghost(en, k); if (was && Math.abs(now.w - was.w) > EPS) return now; break; }
+  }
+  return ghost(en, i);
+}
+const effortText = rir => rir === null || rir === undefined ? '' : state.settings.effort === 'rpe' ? `RPE\u00a0${fmt(10 - rir)}` : `RIR\u00a0${fmt(rir)}`;
+const setText = s => `${fmt(s.w)}\u00a0kg\u00a0×\u00a0${s.r}`;
+
+function entriesHTML(ctx) {
+  const { prs, best: marks } = ctx.live ? draftMarks() : { prs: new Map(), best: new Map() };
+  return ctx.entries.map((en, e) => {
+    const last = ctx.live ? lastHist(en.exId) : null, best = marks.get(en.exId);
+    const target = [plural(en.sets.length, 'série', 'séries'), en.reps && `${esc(en.reps)} reps`, ctx.live && fmtRest(en.rest ?? state.settings.rest)].filter(Boolean).join(' · ');
+    const ref = !ctx.live ? '' : !last ? '<div class="ref">Ainda sem registos. O que fizeres hoje passa a ser a referência.</div>' :
+      `<div class="ref"><span>Último, ${fmtDay(last.date)}: <b class="num">${last.sets.map(s => `${fmt(s.w)}×${s.r}`).join(' · ')}</b></span>
+       ${best.rm.v > 0 ? `<span>Melhor 1RM estimado: <b class="num">${fmt(best.rm.v, 1)} kg</b></span>` : ''}</div>`;
+    return `<section class="card" aria-label="${esc(exName(en.exId))}">
+      <div class="ex-h"><div class="grow"><h3>${esc(exName(en.exId))}</h3><p class="hint">${target}</p></div>
+        <button class="icon-btn" data-act="ex-menu" data-e="${e}" id="${ctx.live ? 'd' : 'h'}-m-${e}" aria-label="Opções de ${esc(exName(en.exId))}">${icon('dots')}</button></div>
+      ${ref}
+      <ol class="sets">${en.sets.map((st, s) => ctx.cur && ctx.cur.e === e && ctx.cur.s === s ? panelHTML(ctx, en, e, s, prs, best) : rowHTML(ctx, en, e, s, prs)).join('')}</ol>
+      <button class="btn slim wide" data-act="set-add" data-e="${e}" id="${ctx.live ? 'd' : 'h'}-a-${e}">${icon('plus')}Série</button>
+    </section>`;
+  }).join('');
+}
+function rowHTML(ctx, en, e, s, prs) {
+  const st = en.sets[s], g = ctx.live ? suggest(en, s) : null, typed = st.w !== '' || st.r !== '';
+  const w = st.w !== '' ? st.w : g ? plain(g.w) : '?', r = st.r !== '' ? st.r : g ? g.r : '?';
+  const text = typed || g ? `${esc(w)} kg × ${esc(r)}` : 'Por preencher', p = ctx.live ? 'd' : 'h';
+  return `<li class="set ${st.done && ctx.live ? 'done' : ''} ${prs.has(st) ? 'has-pr' : ''}">
+    <button class="open" data-act="set-open" data-e="${e}" data-s="${s}" id="${p}-o-${e}-${s}" aria-label="Série ${s + 1}: ${text}. Editar">
+      <span class="n num">${s + 1}</span><span class="vals"><span class="v ${st.done || typed ? '' : 'ghost'}">${text}</span>
+      <span class="e">${effortText(st.rir)}</span>${prs.has(st) ? prTag() : ''}</span></button>
+    ${ctx.live ? `<button class="check" role="checkbox" aria-checked="${st.done}" data-act="set-check" data-e="${e}" data-s="${s}" id="d-c-${e}-${s}" aria-label="Série ${s + 1} concluída"><span>${icon('check')}</span></button>`
+      : `<button class="icon-btn" style="align-self:center" data-act="set-del" data-e="${e}" data-s="${s}" aria-label="Apagar série ${s + 1}">${icon('trash')}</button>`}
+  </li>`;
+}
+/* Cor de cada rotina: depende só do nome, para ser igual na lista e no histórico. */
+const HUES = ['sky', 'violet', 'lime', 'pink', 'orange'];
+const HUE_OF = [['upper', 'sky'], ['lower', 'lime'], ['push', 'orange'], ['pull', 'violet'], ['leg', 'pink'], ['perna', 'pink']];
+function hue(name) {
+  const n = norm(name), known = HUE_OF.find(([k]) => n.includes(k));
+  return 'h-' + (known ? known[1] : HUES[[...n].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7) % HUES.length]);
+}
+const mono = (name, small = '') => `<span class="mono ${small}" aria-hidden="true">${esc(([...name.trim()][0] || '?').toUpperCase())}</span>`;
+const prTag = () => `<span class="tag pr">${icon('trophy')}PR</span>`;
+
+function panelHTML(ctx, en, e, s, prs, best) {
+  const st = en.sets[s], g = ctx.live ? ghost(en, s) : null, sg = ctx.live ? suggest(en, s) : null, p = ctx.live ? 'd' : 'h', d = `data-e="${e}" data-s="${s}"`;
+  const fld = (f, label, mode, ph) => `<div class="field"><label for="${p}-${f}">${label}</label><div class="stepper">
+    <button data-act="step" data-f="${f}" data-dir="-1" ${d} aria-label="Menos ${label}">${icon('minus')}</button>
+    <input id="${p}-${f}" inputmode="${mode}" autocomplete="off" enterkeyhint="done" maxlength="7" data-in="set" data-f="${f}" ${d} value="${esc(st[f])}" placeholder="${esc(ph)}">
+    <button data-act="step" data-f="${f}" data-dir="1" ${d} aria-label="Mais ${label}">${icon('plus')}</button></div></div>`;
+  const eff = state.settings.effort, scale = eff === 'rpe' ? [7, 7.5, 8, 8.5, 9, 9.5, 10].map(v => [10 - v, v]) : [0, 1, 2, 3, 4, 5].map(v => [v, v]);
+  return `<li class="panel" id="${p}-panel">
+    <div class="top"><h3>Série ${s + 1}${en.reps ? ` <span class="hint" style="font-weight:500">objetivo ${esc(en.reps)} reps</span>` : ''}</h3>
+      <span class="row">${prs.has(st) ? prTag() : ''}<button class="icon-btn" data-act="set-del" ${d} aria-label="Apagar série ${s + 1}">${icon('trash')}</button></span></div>
+    ${g ? `<p class="last"><span>${g.from === 'last' ? 'Última vez' : 'Série anterior'}<br><b>${setText(g)}</b>${g.rir !== null && eff !== 'off' ? ` ${effortText(g.rir)}` : ''}</span>${best && best.load.w > 0 ? `<span class="best">Recorde<br><b>${setText(best.load)}</b></span>` : ''}</p>` : ''}
+    <div class="pair">${fld('w', 'Peso', 'decimal', sg ? plain(sg.w) : 'kg')}${fld('r', 'Reps', 'numeric', sg ? sg.r : 'reps')}</div>
+    ${eff === 'off' ? '' : `<div class="effort"><span class="lbl">${eff.toUpperCase()}</span><div class="seg" role="group" aria-label="${eff.toUpperCase()} (opcional)">${scale.map(([rir, l]) =>
+      `<button data-act="effort" data-rir="${rir}" ${d} aria-pressed="${st.rir === rir}">${fmt(l)}</button>`).join('')}</div></div>`}
+    ${ctx.live && !st.done ? `<button class="btn main done-btn" data-act="set-check" ${d} id="d-done"><span class="box"></span>Concluir série</button>`
+      : `<button class="btn done-btn" data-act="set-ok" ${d}>${icon('check')}Pronto</button>`}
+  </li>`;
+}
+
+/* Preenche campos vazios com a referência e valida. Devolve false (e avisa) se faltar algo. */
+function settle(ctx, e, s) {
+  const en = ctx.entries[e], st = en.sets[s], g = ctx.live ? suggest(en, s) : null;
+  if (g && st.w.trim() === '') st.w = plain(g.w);
+  if (g && st.r.trim() === '') st.r = String(g.r);
+  if (readSet(st)) return true;
+  const badW = parseNum(st.w) === null || parseNum(st.w) > 1000, f = badW ? 'w' : 'r';
+  ctx.cur = { e, s }; ctx.paint();
+  $(`#${ctx.live ? 'd' : 'h'}-${f}`)?.focus();
+  toast(badW ? 'Indica o peso em kg (0 se for só peso do corpo).' : 'Indica as repetições (1 ou mais).', { kind: 'err' });
+  return false;
+}
+function showPanel() {
+  const go = () => requestAnimationFrame(() => $(sheets.length ? '#h-panel' : '#d-panel')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+  const vv = window.visualViewport, typing = () => vv && vv.height * vv.scale < document.documentElement.clientHeight - 120;
+  if (!typing()) return go();
+  // Com o teclado do iPhone aberto as posições ainda vão mudar: espera que feche antes de deslizar.
+  const end = () => { clearTimeout(late); vv.removeEventListener('resize', check); go(); }, check = () => { if (!typing()) end(); }, late = setTimeout(end, 700);
+  vv.addEventListener('resize', check);
+}
+
+const setActions = {
+  'set-open'(el) { const c = ctxOf(el); c.cur = { e: +el.dataset.e, s: +el.dataset.s }; c.paint(); showPanel(); },
+  'set-check'(el) {
+    const e = +el.dataset.e, s = +el.dataset.s, en = draft.entries[e], st = en.sets[s];
+    if (st.done) { st.done = false; ui.cur = { e, s }; saveDraft(); render(); return; }
+    if (!settle(ctxs.draft, e, s)) return;
+    st.done = true; draft.lastAct = Date.now();
+    const next = en.sets.findIndex((x, i) => i > s && !x.done);
+    ui.cur = next >= 0 ? { e, s: next } : firstOpen(draft.entries, e);
+    if (ui.cur) Rest.start(en.rest ?? state.settings.rest, `${exName(en.exId)}, série ${s + 1} feita`); else draft.timer = null;
+    saveDraft(); render(); showPanel();
+    const pr = draftPRs().get(st);
+    $(`#d-c-${e}-${s}`)?.classList.add('pop');
+    if (pr) { Motion.pr($(`#d-o-${e}-${s}`)?.closest('.set')); toast(prText(pr), { kind: 'pr', ic: 'trophy', ms: 5000 }); }
+    else if (!ui.cur) toast('Todas as séries feitas. Podes terminar o treino.');
+  },
+  'set-ok'(el) {
+    const c = ctxOf(el);
+    if (!settle(c, +el.dataset.e, +el.dataset.s)) return;
+    c.cur = c.live ? firstOpen(c.entries, +el.dataset.e) : null; c.save(); c.paint();
+  },
+  'set-del'(el) {
+    const c = ctxOf(el), e = +el.dataset.e, s = +el.dataset.s, undo = c.snapshot();
+    c.entries[e].sets.splice(s, 1);
+    c.cur = c.live ? firstOpen(c.entries, e) : null;
+    c.save(); c.paint(); toast(`Série ${s + 1} apagada`, { undo });
+  },
+  'set-add'(el) {
+    const c = ctxOf(el), e = +el.dataset.e, sets = c.entries[e].sets, prev = sets.at(-1);
+    if (sets.length >= 20) return toast('Máximo de 20 séries por exercício.');
+    sets.push(c.live ? blankSet() : { w: prev?.w ?? '', r: prev?.r ?? '', rir: null, done: true });
+    c.cur = { e, s: sets.length - 1 }; c.save(); c.paint(); showPanel();
+  },
+  step(el) {
+    const c = ctxOf(el), { e, s, f, dir } = el.dataset, en = c.entries[+e], st = en.sets[+s], g = c.live ? suggest(en, +s) : null;
+    const inc = f === 'w' ? state.settings.step : 1, now = f === 'w' ? parseNum(st.w) : parseReps(st.r);
+    const base = now ?? (g ? g[f] : null);
+    const v = base === null ? (f === 'w' ? (dir > 0 ? inc : 0) : 1) : Math.max(f === 'w' ? 0 : 1, Math.min(1000, base + inc * dir));
+    st[f] = plain(v);
+    $('input', el.parentElement).value = st[f]; c.save();
+  },
+  effort(el) {
+    const c = ctxOf(el), st = c.entries[+el.dataset.e].sets[+el.dataset.s], v = +el.dataset.rir;
+    const from = $('[aria-pressed="true"]', el.parentElement)?.getBoundingClientRect();
+    st.rir = st.rir === v ? null : v; c.save();
+    $$('button', el.parentElement).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.rir === st.rir && st.rir !== null)));
+    if (st.rir !== null) Motion.seg(from, el);
+  },
+  'ex-menu'(el) {
+    const c = ctxOf(el), e = +el.dataset.e, list = c.entries, en = list[e];
+    const move = d => { const cur = c.cur && list[c.cur.e]; [list[e], list[e + d]] = [list[e + d], list[e]]; if (cur) c.cur = { e: list.indexOf(cur), s: c.cur.s }; c.save(); c.paint(); };
+    menuSheet(exName(en.exId), [
+      e > 0 && { icon: 'up', label: 'Mover para cima', run: () => move(-1) },
+      e < list.length - 1 && { icon: 'down', label: 'Mover para baixo', run: () => move(1) },
+      c.live && { icon: 'timer', label: `Descanso: ${fmtRest(en.rest ?? state.settings.rest)}`, run: () => restSheet(en) },
+      { icon: 'swap', label: 'Trocar por outro exercício', run: async () => { const x = await pickExercise('Trocar exercício'); if (x) { en.exId = ensureExercise(x.name); commit(); c.save(); c.paint(); } } },
+      { icon: 'trash', label: 'Remover do treino', danger: true, run: () => {
+        const undo = c.snapshot(), name = exName(en.exId);
+        list.splice(e, 1); c.cur = c.live ? firstOpen(list) : null; c.save(); c.paint(); toast(`${name} removido`, { undo });
+      } }
+    ]);
+  },
+  async 'ex-add'(el) {
+    const c = ctxOf(el), x = await pickExercise('Adicionar exercício');
+    if (!x) return;
+    const exId = ensureExercise(x.name), last = lastHist(exId);
+    commit();
+    c.entries.push({ exId, reps: '', rest: null, sets: c.live ? Array.from({ length: last ? last.sets.length : 3 }, blankSet) : [{ w: '', r: '', rir: null, done: true }] });
+    c.cur = { e: c.entries.length - 1, s: 0 }; c.save(); c.paint(); showPanel();
+  }
+};
+const prText = pr => `Novo recorde em ${exName(pr.exId)}: ${pr.load ? setText(pr) : `1RM est. ${fmt(e1rm(pr.w, pr.r), 1)} kg`}`;
+
+/* ==========================================================================
+   7. SEPARADOR TREINO: rotinas, sessão ativa
+   ========================================================================== */
+const SUGGESTED = ['Supino com barra', 'Supino inclinado com halteres', 'Agachamento', 'Peso morto', 'Peso morto romeno', 'Press militar', 'Remada com barra', 'Puxada à frente', 'Elevações', 'Leg press', 'Extensão de pernas', 'Flexão de pernas', 'Hip thrust', 'Elevação de gémeos', 'Elevação lateral', 'Curl bíceps', 'Extensão de tríceps', 'Fundos', 'Face pull'];
+
+function homeView() {
+  const last = state.sessions.at(-1);
+  if (isEmpty()) return `<h1>Treino</h1>
+    <section class="card empty">
+      <h2>Começa por criar uma rotina</h2>
+      <p class="sub">Junta os exercícios que costumas fazer. Durante o treino, cada série mostra o que fizeste da última vez.</p>
+      <button class="btn main" data-act="routine-new">${icon('plus')}Criar rotina</button>
+      <button class="btn" data-act="seed">Ver com dados de exemplo</button>
+      <button class="btn quiet" data-act="start-free">Treino livre, sem rotina</button>
+    </section>${installHint()}`;
+  const when = id => { const s = state.sessions.filter(x => x.rid === id).at(-1); return s ? ago(s.date) : 'ainda não feito'; };
+  return `<h1>Treino</h1>
+    ${last ? `<p class="sub" style="margin:-8px 0 16px">Último treino: ${esc(last.name)}, ${ago(last.date)}</p>` : ''}
+    <div class="stack">
+      ${state.routines.map(r => `<section class="card routine ${hue(r.name)}" aria-label="Rotina ${esc(r.name)}">
+        <div class="row" style="gap:12px">${mono(r.name)}<div class="grow"><div class="row"><h2 class="grow" style="overflow-wrap:anywhere">${esc(r.name)}</h2><span class="tag">${when(r.id)}</span></div><p class="tags">${r.items.length ? `<span class="tag hue">${plural(r.items.length, 'exercício', 'exercícios')}</span><span class="tag hue">${plural(r.items.reduce((n, i) => n + i.sets, 0), 'série', 'séries')}</span>` : ''}</p></div></div>
+        <p class="exs">${r.items.length ? r.items.map(i => esc(exName(i.exId))).join(', ') : 'Sem exercícios. Edita a rotina para os juntar.'}</p>
+        <div class="row"><button class="btn main grow" data-act="start" data-id="${r.id}" ${r.items.length ? '' : 'hidden'}>${icon('play')}Iniciar treino</button>
+          ${r.items.length ? '' : `<button class="btn main grow" data-act="routine-edit" data-id="${r.id}">Juntar exercícios</button>`}
+          <button class="icon-btn bg" style="height:52px" data-act="routine-menu" data-id="${r.id}" aria-label="Opções da rotina ${esc(r.name)}">${icon('dots')}</button></div>
+      </section>`).join('')}
+      <button class="btn wide" data-act="routine-new">${icon('plus')}Nova rotina</button>
+      <button class="btn quiet wide" data-act="start-free">Treino livre, sem rotina</button>
+    </div>`;
+}
+
+function liveView() {
+  if (ui.cur === undefined || (ui.cur && !draft.entries[ui.cur.e]?.sets[ui.cur.s])) ui.cur = firstOpen(draft.entries);
+  const all = draft.entries.flatMap(en => en.sets), done = all.filter(s => s.done).length, prs = draftPRs();
+  return `<header class="live">
+      <div class="row"><div class="grow"><h1>${esc(draft.name)}</h1><p class="meta num"><span id="elapsed">${clock((Date.now() - draft.start) / 1000)}</span> · ${done} de ${plural(all.length, 'série', 'séries')}</p></div>
+        <button class="icon-btn bg" data-act="rest-sheet" aria-label="Temporizador de descanso">${icon('timer')}</button>
+        <button class="btn slim ${all.length && done === all.length ? 'main' : ''}" style="min-height:48px" data-act="finish">Terminar</button></div>
+      ${all.length ? `<div class="bar" aria-hidden="true">${draft.entries.filter(en => en.sets.length).map(en => `<span>${en.sets.map(s => `<i class="${prs.has(s) ? 'pr' : s.done ? 'on' : ''}"></i>`).join('')}</span>`).join('')}</div>` : ''}
+    </header>
+    <div class="stack" data-ctx="draft">${entriesHTML(ctxs.draft)}
+      ${draft.entries.length ? '' : '<p class="sub" style="padding:12px 0">Junta o primeiro exercício para começares a registar séries.</p>'}
+      <button class="btn wide ${draft.entries.length ? '' : 'main'}" data-act="ex-add">${icon('plus')}Adicionar exercício</button>
+      <div class="field" style="margin-top:8px"><label for="d-note">Nota do treino</label><textarea class="in" id="d-note" data-in="draft-note" maxlength="500" placeholder="Opcional">${esc(draft.note)}</textarea></div>
+      <p class="hint">Cada alteração fica logo guardada. Podes fechar a app e continuar depois.</p>
+      <button class="btn quiet red wide" data-act="discard">Descartar treino</button>
+    </div>`;
+}
+
+function startWorkout(routine) {
+  clearToasts();
+  draft = {
+    id: uid(), rid: routine?.id ?? null, name: routine ? routine.name : 'Treino livre', start: Date.now(), lastAct: null, note: '', timer: null,
+    entries: routine ? routine.items.map(i => ({ exId: i.exId, reps: i.reps, rest: i.rest, sets: Array.from({ length: i.sets }, blankSet) })) : []
+  };
+  ui.cur = undefined; ui.scroll.treino = 0;
+  saveDraft(); render(); window.scrollTo(0, 0);
+  navigator.storage?.persist?.().catch(() => {}); // pede ao browser para não limpar os dados
+}
+function endDraft() { draft = null; ui.cur = undefined; saveDraft(); clearToasts(); render(); window.scrollTo(0, 0); }
+
+/* Esquecer o treino aberto não deve criar sessões de 14 horas: conta até 10 min depois da última série. */
+const draftDur = () => Math.max(60, Math.round((Math.min(Date.now(), draft.lastAct ? draft.lastAct + 6e5 : Date.now()) - draft.start) / 1000));
+
+async function finishWorkout() {
+  for (let e = 0; e < draft.entries.length; e++) for (let s = 0; s < draft.entries[e].sets.length; s++)
+    if (draft.entries[e].sets[s].done && !settle(ctxs.draft, e, s)) return showPanel();
+  const entries = draft.entries.map(en => ({ exId: en.exId, sets: en.sets.filter(s => s.done).map(readSet) })).filter(en => en.sets.length);
+  const pending = draft.entries.flatMap(en => en.sets).filter(s => !s.done).length;
+  if (!entries.length) {
+    const v = await openSheet({
+      title: 'Nenhuma série concluída', body: '<p class="sub">Para guardar o treino, conclui pelo menos uma série.</p>',
+      foot: '<button class="btn main wide" data-act="sheet-close">Continuar treino</button><button class="btn quiet red wide" data-act="sheet-val" data-val="drop">Descartar treino</button>'
+    }).done;
+    if (v === 'drop') endDraft();
+    return;
+  }
+  const t = totals(entries), prs = [...draftPRs().values()], dur = draftDur();
+  const ok = await openSheet({
+    title: 'Terminar treino',
+    body: `<dl class="tiles" style="grid-template-columns:repeat(3,1fr)">
+        <div class="tile" style="background:var(--raised)"><dt>Duração</dt><dd>${fmtDur(dur)}</dd></div>
+        <div class="tile" style="background:var(--raised)"><dt>Séries</dt><dd>${t.sets}</dd></div>
+        <div class="tile" style="background:var(--raised)"><dt>Volume</dt><dd>${fmt(t.vol, 0)} <small>kg</small></dd></div></dl>
+      ${prs.length ? `<ul class="detail">${prs.map(p => `<li>${prTag()}<span class="grow">${esc(exName(p.exId))}</span><span class="v">${setText(p)}</span></li>`).join('')}</ul>` : ''}
+      ${pending ? `<p class="sub">${pending === 1 ? 'Há 1 série por concluir, que não será guardada.' : `Há ${pending} séries por concluir, que não serão guardadas.`}</p>` : ''}`,
+    foot: '<button class="btn main wide" data-act="sheet-val" data-val="yes">Guardar treino</button><button class="btn wide" data-act="sheet-close">Continuar treino</button>'
+  }).done;
+  if (ok !== 'yes') return;
+  const session = { id: draft.id, rid: draft.rid, name: draft.name, start: draft.start, date: isoDay(new Date(draft.start)), dur, note: draft.note.trim(), entries };
+  state.sessions = state.sessions.filter(s => s.id !== session.id).concat(session);
+  if (!commit()) { // sem espaço: mantém o rascunho em vez de arriscar perder o treino
+    state.sessions = state.sessions.filter(s => s !== session); _index = null;
+    return toast('Não foi possível guardar. O treino continua aberto.', { kind: 'err', ms: 6000 });
+  }
+  endDraft(); toast('Treino guardado');
+}
+
+/* Temporizador: escolha geral ou só para um exercício do treino em curso. */
+function restSheet(en = null) {
+  const value = () => en ? en.rest ?? state.settings.rest : state.settings.rest;
+  const body = () => `${seg('rest', [[60, '60 s'], [90, '90 s'], [120, '120 s'], [180, '180 s'], [0, 'Sem']], value(), 'Duração do descanso')}
+    <div class="stepper"><button data-act="rest-step" data-d="-15" aria-label="Menos 15 segundos">${icon('minus')}</button>
+      <div class="num" style="display:grid;place-items:center;font-size:26px;font-weight:700">${value() ? clock(value()) : 'Sem'}</div>
+      <button data-act="rest-step" data-d="15" aria-label="Mais 15 segundos">${icon('plus')}</button></div>
+    <p class="hint">${en ? `Só para ${esc(exName(en.exId))}, neste treino. Para mudar sempre, edita a rotina.` : 'Começa sozinho quando concluis uma série. Aplica-se aos exercícios sem descanso próprio.'}</p>
+    ${en ? '' : `${switchHTML('sound', 'Som ao terminar', state.settings.sound)}<button class="btn slim" data-act="sound-test">Testar aviso</button>`}`;
+  const sh = openSheet({
+    title: en ? 'Descanso do exercício' : 'Descanso', body: body(),
+    foot: '<button class="btn main wide" data-act="rest-now">Iniciar agora</button><button class="btn wide" data-act="sheet-close">Fechar</button>'
+  });
+  sh.rest = { set(v) { v = Math.max(0, Math.min(900, v)); if (en) { en.rest = v; saveDraft(); } else { state.settings.rest = v; commit(); } sh.body().innerHTML = body(); }, value };
+  sh.repaint = () => { sh.body().innerHTML = body(); };
+  sh.done.then(() => render());
+}
+
+/* Escolher exercício: devolve { id, name } (id nulo = ainda não existe) ou undefined. */
+function pickExercise(title) {
+  const sh = openSheet({
+    title, full: true,
+    body: `<div class="search">${icon('search')}<input class="in" type="search" id="pick-q" data-in="pick" placeholder="Procurar ou escrever um novo" autocomplete="off" maxlength="60" aria-label="Nome do exercício"></div><div class="menu" id="pick-list"></div>`
+  });
+  paintPick('');
+  return sh.done.then(v => v === undefined ? undefined : JSON.parse(v));
+}
+function paintPick(q) {
+  const own = state.exercises.map(x => ({ id: x.id, name: x.name })), has = new Set(own.map(x => norm(x.name)));
+  const all = [...own.sort((a, b) => a.name.localeCompare(b.name, 'pt')), ...SUGGESTED.filter(n => !has.has(norm(n))).map(name => ({ id: null, name }))];
+  const nq = norm(q), hits = all.filter(x => norm(x.name).includes(nq)), exact = all.some(x => norm(x.name) === nq);
+  $('#pick-list').innerHTML = (nq && !exact ? `<button data-act="sheet-val" data-val="${esc(JSON.stringify({ id: null, name: q.trim() }))}">${icon('plus')}<span class="grow">Criar «${esc(q.trim())}»</span></button>` : '')
+    + hits.map(x => `<button data-act="sheet-val" data-val="${esc(JSON.stringify(x))}"><span class="grow">${esc(x.name)}</span>${x.id && lastHist(x.id) ? `<span class="hint">${ago(lastHist(x.id).date)}</span>` : ''}</button>`).join('');
+}
+
+/* ---------- Editor de rotinas (trabalha numa cópia; só grava em «Guardar») ---------- */
+let rEd = null;
+function editRoutine(id) {
+  const r = state.routines.find(x => x.id === id);
+  rEd = { id: r?.id || null, name: r?.name || '', items: r ? r.items.map(i => ({ ...i, name: exName(i.exId) })) : [] };
+  rEd.orig = JSON.stringify([rEd.name, rEd.items]);
+  const dirty = () => JSON.stringify([rEd.name, rEd.items]) !== rEd.orig;
+  rEd.sheet = openSheet({
+    title: r ? 'Editar rotina' : 'Nova rotina', full: true, foot: '<button class="btn main wide" data-act="routine-save">Guardar rotina</button>',
+    guard: async () => !dirty() || confirmSheet({ title: 'Sair sem guardar?', text: 'As alterações a esta rotina perdem-se.', yes: 'Sair sem guardar', no: 'Continuar a editar', danger: true })
+  });
+  paintRoutine();
+}
+function paintRoutine() {
+  const b = rEd.sheet.body(), y = b.scrollTop;
+  b.innerHTML = `<div class="field"><label for="r-name">Nome</label><input class="in" id="r-name" data-in="r-name" maxlength="40" value="${esc(rEd.name)}" placeholder="Ex.: Upper" autocomplete="off"></div>
+    <div class="chips" id="r-chips" ${rEd.name ? 'hidden' : ''}>${['Upper', 'Lower', 'Push', 'Pull', 'Legs'].map(n => `<button class="${hue(n)}" data-act="r-chip" data-name="${n}">${n}</button>`).join('')}</div>
+    <div class="stack" style="gap:8px">${rEd.items.map((it, i) => `<div class="item-card">
+      <button class="open" data-act="r-item" data-i="${i}" aria-label="Editar ${esc(it.name)}"><strong>${esc(it.name)}</strong><span class="sub">${plural(it.sets, 'série', 'séries')}${it.reps ? ` · ${esc(it.reps)} reps` : ''}${it.rest !== null ? ` · ${fmtRest(it.rest)}` : ''}</span></button>
+      <button class="icon-btn" data-act="r-move" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Mover ${esc(it.name)} para cima">${icon('up')}</button>
+      <button class="icon-btn" data-act="r-move" data-i="${i}" data-d="1" ${i < rEd.items.length - 1 ? '' : 'disabled'} aria-label="Mover ${esc(it.name)} para baixo">${icon('down')}</button>
+      <button class="icon-btn" data-act="r-menu" data-i="${i}" aria-label="Opções de ${esc(it.name)}">${icon('dots')}</button></div>`).join('')}
+    <button class="btn wide" data-act="r-add">${icon('plus')}Adicionar exercício</button></div>`;
+  b.scrollTop = y;
+}
+function editItem(i) {
+  const it = rEd.items[i];
+  const f = { sets: it.sets, rest: it.rest };
+  const body = (name, reps) => `<div class="field"><label for="it-name">Nome do exercício</label><input class="in" id="it-name" maxlength="60" value="${esc(name)}" autocomplete="off"></div>
+    <div class="field"><span class="lbl">Séries</span><div class="stepper"><button data-act="it-sets" data-d="-1" aria-label="Menos uma série">${icon('minus')}</button><div class="num" style="display:grid;place-items:center;font-size:28px;font-weight:700">${f.sets}</div><button data-act="it-sets" data-d="1" aria-label="Mais uma série">${icon('plus')}</button></div></div>
+    <div class="field"><label for="it-reps">Repetições (objetivo)</label><input class="in" id="it-reps" maxlength="12" value="${esc(reps)}" placeholder="Ex.: 8-12" autocomplete="off"></div>
+    <div class="field"><span class="lbl">Descanso</span>${seg('it-rest', [['', `Geral`], [60, '60 s'], [90, '90 s'], [120, '120 s'], [180, '180 s']], f.rest ?? '', 'Descanso')}
+      <p class="hint">«Geral» usa o descanso definido em Dados (${fmtRest(state.settings.rest)}).</p></div>`;
+  const sh = openSheet({ title: 'Editar exercício', body: body(it.name, it.reps), foot: '<button class="btn main wide" data-act="it-save">Aplicar</button>' });
+  const repaint = () => { sh.body().innerHTML = body($('#it-name').value, $('#it-reps').value); };
+  sh.item = {
+    sets(d) { f.sets = Math.max(1, Math.min(20, f.sets + d)); repaint(); },
+    rest(v) { f.rest = v === '' ? null : +v; repaint(); },
+    async save() {
+      const name = $('#it-name').value.trim(), reps = $('#it-reps').value.trim();
+      if (!name) return toast('Dá um nome ao exercício.', { kind: 'err' });
+      if (name !== it.name) {
+        const other = state.exercises.find(x => norm(x.name) === norm(name) && x.id !== it.exId);
+        if (other) { it.exId = other.id; it.rename = false; }
+        else if (it.exId && norm(name) !== norm(it.name)) {
+          const v = await openSheet({
+            title: 'É o mesmo exercício?', body: `<p class="sub">Mudaste «${esc(it.name)}» para «${esc(name)}».</p>`,
+            foot: '<button class="btn main wide" data-act="sheet-val" data-val="rename">Sim, mudar só o nome</button><button class="btn wide" data-act="sheet-val" data-val="new">Não, é outro exercício</button>'
+          }).done;
+          if (!v) return;
+          if (v === 'rename') it.rename = true; else { it.exId = null; it.rename = false; }
+        } else if (it.exId) it.rename = true;
+        it.name = other ? other.name : name;
+      }
+      Object.assign(it, { sets: f.sets, reps, rest: f.rest });
+      sh.close(); paintRoutine();
+    }
+  };
+}
+function saveRoutine() {
+  const name = rEd.name.trim();
+  if (!name) { $('#r-name').focus(); return toast('Dá um nome à rotina.', { kind: 'err' }); }
+  for (const it of rEd.items) if (it.rename && it.exId) { const x = state.exercises.find(e => e.id === it.exId); if (x) x.name = it.name; }
+  const items = rEd.items.map(it => ({ exId: it.exId || ensureExercise(it.name), sets: it.sets, reps: it.reps, rest: it.rest }));
+  const r = { id: rEd.id || uid(), name, items }, at = state.routines.findIndex(x => x.id === r.id); // editar um exemplo torna-o teu
+  if (at >= 0) state.routines[at] = r; else state.routines.push(r);
+  commit(); rEd.sheet.close(); rEd = null; render(); toast('Rotina guardada');
+}
+
+/* ==========================================================================
+   8. SEPARADOR PESO & PROGRESSO
+   ========================================================================== */
+const PERIODS = [['30', '30 dias'], ['90', '90 dias'], ['all', 'Tudo']];
+const METRICS = {
+  max: { label: 'Carga máxima', unit: 'kg', d: 2 },
+  rm: { label: '1RM estimado', unit: 'kg', d: 1 },
+  vol: { label: 'Volume', unit: 'kg', d: 0 },
+  reps: { label: 'Repetições máximas', unit: 'reps', d: 0 }
+};
+const inPeriod = iso => ui.period === 'all' || dayNum(iso) > dayNum(isoDay()) - +ui.period;
+
+function progressView() {
+  const sub = seg('sub', [['peso', 'Peso'], ['ex', 'Exercícios'], ['hist', 'Histórico']], ui.sub, 'Secção');
+  return `<h1>Peso & Progresso</h1>${sub}<div class="stack" style="margin-top:16px">${ui.sub === 'peso' ? weightView() : ui.sub === 'ex' ? exerciseView() : historyView()}</div>`;
+}
+function weightView() {
+  const st = weightStats(), old = state.weights.find(w => w.date === ui.w.date);
+  return `${st ? `<dl class="tiles">
+      <div class="tile key"><dt>Último, ${ago(st.last.date)}</dt><dd>${fmtKg(st.last.kg)} <small>kg</small></dd></div>
+      <div class="tile"><dt>Média 7 dias</dt><dd>${fmtKg(st.avg)}</dd></div>
+      <div class="tile"><dt>Var. semanal</dt><dd>${st.change === null ? '–' : signed(st.change)}</dd></div></dl>
+      ${st.change === null ? '<p class="hint">A variação semanal aparece quando houver registos também na semana anterior.</p>' : ''}` : ''}
+    <form class="card wform" data-form="weight" novalidate>
+      <div class="full field"><label for="w-kg">Peso de ${ui.w.date === isoDay() ? 'hoje' : fmtDay(ui.w.date)} (kg)</label><div class="stepper">
+        <button type="button" data-act="w-step" data-d="-0.1" aria-label="Menos 100 gramas">${icon('minus')}</button>
+        <input id="w-kg" inputmode="decimal" autocomplete="off" maxlength="6" data-in="w-kg" value="${esc(ui.w.kg)}" placeholder="${old ? plain(old.kg) : st ? plain(st.last.kg) : 'kg'}">
+        <button type="button" data-act="w-step" data-d="0.1" aria-label="Mais 100 gramas">${icon('plus')}</button></div></div>
+      <div class="field"><label for="w-date">Data</label><input class="in" type="date" id="w-date" data-in="w-date" value="${ui.w.date}" max="${isoDay()}"></div>
+      <div class="field"><label for="w-note">Nota</label><input class="in" id="w-note" data-in="w-note" maxlength="120" value="${esc(ui.w.note)}" placeholder="Opcional" autocomplete="off"></div>
+      ${old ? `<p class="hint full">Já tens ${fmtKg(old.kg)} kg neste dia. Ao guardar, substituis esse valor.</p>` : ''}
+      <button class="btn main full">${old ? 'Atualizar peso' : 'Guardar peso'}</button>
+    </form>
+    ${state.weights.length ? `<section class="card"><h2>Evolução do peso</h2><div style="margin-top:12px">${seg('period', PERIODS, ui.period, 'Período')}</div>
+        <div class="legend" style="margin-top:14px"><span><i class="pt"></i>Peso do dia (kg)</span><span><i></i>Média de 7 dias</span></div>
+        <div class="chart" id="chart-w"></div></section>
+      <section class="section"><h2>Registos</h2><ul class="list">${weightRows()}</ul>
+        ${state.weights.length > 10 && !ui.allWeights ? `<button class="btn quiet wide" data-act="w-all">Mostrar todos (${state.weights.length})</button>` : ''}</section>` : ''}`;
+}
+const weightRows = () => state.weights.toReversed().slice(0, ui.allWeights ? Infinity : 10).map(w => `<li><button class="item" data-act="w-edit" data-date="${w.date}">
+  <span class="grow"><span style="display:block">${fmtDay(w.date)}</span>${w.note ? `<span class="hint" style="display:block;overflow-wrap:anywhere">${esc(w.note)}</span>` : ''}</span><span class="big">${fmtKg(w.kg)} kg</span></button></li>`).join('');
+
+function putWeight(date, kg, note, replaces) {
+  if (!validDay(date) || date > isoDay()) return toast('Escolhe uma data válida, até hoje.', { kind: 'err' }), false;
+  if (kg === null || kg < 20 || kg > 400) return toast('Indica um peso entre 20 e 400 kg.', { kind: 'err' }), false;
+  state.weights = state.weights.filter(w => w.date !== date && w.date !== replaces);
+  state.weights.push({ date, kg, note: note.trim().slice(0, 120) });
+  return commit();
+}
+function editWeight(date) {
+  const w = state.weights.find(x => x.date === date);
+  const sh = openSheet({
+    title: 'Editar peso',
+    body: `<div class="field"><label for="we-kg">Peso (kg)</label><input class="in" id="we-kg" inputmode="decimal" maxlength="6" value="${plain(w.kg)}" autocomplete="off"></div>
+      <div class="field"><label for="we-date">Data</label><input class="in" type="date" id="we-date" value="${w.date}" max="${isoDay()}"></div>
+      <div class="field"><label for="we-note">Nota</label><input class="in" id="we-note" maxlength="120" value="${esc(w.note)}" autocomplete="off"></div>`,
+    foot: '<button class="btn main wide" data-act="we-save">Guardar</button><button class="btn quiet red wide" data-act="we-del">Apagar registo</button>'
+  });
+  sh.weight = {
+    async save() {
+      const to = $('#we-date').value, clash = to !== date && state.weights.find(x => x.date === to);
+      if (clash && !await confirmSheet({ title: 'Substituir registo?', text: `Já tens ${fmtKg(clash.kg)} kg em ${fmtDay(to)}.`, yes: 'Substituir' })) return;
+      if (putWeight(to, parseNum($('#we-kg').value), $('#we-note').value, date)) { sh.close(); render(); toast('Peso atualizado'); }
+    },
+    async del() {
+      if (!await confirmSheet({ title: 'Apagar este registo?', text: `${fmtKg(w.kg)} kg, ${fmtDay(date)}.`, yes: 'Apagar registo', danger: true })) return;
+      state.weights = state.weights.filter(x => x.date !== date); commit(); sh.close(); render(); toast('Registo apagado');
+    }
+  };
+}
+
+/* ---------- Evolução por exercício ---------- */
+function exerciseView() {
+  const withHist = state.exercises.filter(x => index().hist.has(x.id)).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
+  if (!withHist.length) return `<section class="card empty"><h2>Ainda sem treinos</h2><p class="sub">Guarda o primeiro treino para veres aqui a evolução de cada exercício.</p><button class="btn main" data-act="tab" data-tab="treino">Ir para Treino</button></section>`;
+  if (!withHist.some(x => x.id === ui.exId)) ui.exId = state.sessions.at(-1).entries[0].exId;
+  const hist = index().hist.get(ui.exId), best = index().best.get(ui.exId), noLoad = best.load.w === 0;
+  const rows = hist.filter(h => inPeriod(h.date)).toReversed();
+  return `<div class="field"><label for="x-sel">Exercício</label><select class="in" id="x-sel" data-in="x-sel">${withHist.map(x => `<option value="${x.id}" ${x.id === ui.exId ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
+    ${seg('period', PERIODS, ui.period, 'Período')}
+    <section class="card">
+      ${noLoad ? '<h2>Repetições máximas</h2><p class="hint" style="margin-top:4px">Este exercício só tem registos sem carga.</p>' : seg('metric', [['max', 'Carga máx.'], ['rm', '1RM est.'], ['vol', 'Volume']], ui.metric, 'Medida')}
+      <div class="legend" id="x-legend" style="margin-top:14px"></div><div class="chart" id="chart-x"></div>
+      ${rows.length ? `<details><summary>Ver valores em tabela</summary><table><thead><tr><th>Data</th>${noLoad ? '<th>Reps</th>' : '<th>Carga</th><th>1RM</th><th>Volume</th>'}</tr></thead><tbody>
+        ${rows.map(h => `<tr><th scope="row">${fmtDay(h.date)}</th>${noLoad ? `<td>${h.reps}</td>` : `<td>${fmt(h.max)}</td><td>${fmt(h.rm, 1)}</td><td>${fmt(h.vol, 0)}</td>`}</tr>`).join('')}</tbody></table></details>` : ''}
+    </section>
+    ${noLoad ? '' : `<dl class="tiles" style="grid-template-columns:1fr 1fr">
+      <div class="tile gold"><dt>Recorde de carga</dt><dd>${setText(best.load)}</dd><p class="hint">${fmtDay(best.load.date)}</p></div>
+      <div class="tile gold"><dt>Melhor 1RM estimado</dt><dd>${fmt(best.rm.v, 1)} kg</dd><p class="hint">${fmt(best.rm.w)} kg × ${best.rm.r}, ${fmtDay(best.rm.date)}</p></div></dl>`}`;
+}
+
+/* ---------- Histórico ---------- */
+const searchText = s => { const [y, m, d] = parts(s.date); return norm([s.name, s.note, ...s.entries.map(e => exName(e.exId)), s.date, `${pad(d)}/${pad(m)}/${y}`, `${d}/${m}/${y}`, `${d} ${MON[m - 1]} ${y}`, `${d} de ${MONTH[m - 1]} de ${y}`, MONTH[m - 1] + ' ' + y].join(' | ')); };
+function historyView() {
+  if (!state.sessions.length) return `<section class="card empty"><h2>Ainda sem treinos</h2><p class="sub">Os treinos que guardares aparecem aqui.</p><button class="btn main" data-act="tab" data-tab="treino">Ir para Treino</button></section>`;
+  return `<div class="search">${icon('search')}<input class="in" type="search" id="h-q" data-in="h-q" value="${esc(ui.query)}" placeholder="Rotina, exercício, nota ou data" aria-label="Pesquisar treinos" autocomplete="off"></div><div class="stack" id="h-list">${historyList()}</div>`;
+}
+function historyList() {
+  const words = norm(ui.query).split(' ').filter(Boolean);
+  const hits = state.sessions.toReversed().filter(s => { if (!words.length) return true; const t = searchText(s); return words.every(w => t.includes(w)); });
+  if (!hits.length) return `<p class="sub" style="padding:12px 0">Nenhum treino corresponde a «${esc(ui.query)}».</p>`;
+  return (words.length ? `<p class="hint">${plural(hits.length, 'treino encontrado', 'treinos encontrados')}</p>` : '') + hits.slice(0, ui.shown).map(s => {
+    const t = totals(s.entries), prs = s.entries.flatMap(e => e.sets).filter(x => index().prs.has(x)).length;
+    return `<button class="card sess ${hue(s.name)}" data-act="s-open" data-id="${s.id}"><span class="row">${mono(s.name, 's')}<h3 class="grow">${esc(s.name)}</h3><span class="sub">${fmtDay(s.date)}</span></span>
+      <span class="facts"><span>${plural(s.entries.length, 'exercício', 'exercícios')}</span><span>${plural(t.sets, 'série', 'séries')}</span><span>${fmt(t.vol, 0)} kg</span>${s.dur ? `<span>${fmtDur(s.dur)}</span>` : ''}${prs ? `<span class="tag pr">${icon('trophy')}${prs} PR</span>` : ''}</span></button>`;
+  }).join('') + (hits.length > ui.shown ? `<button class="btn wide" data-act="h-more">Mostrar mais (${hits.length - ui.shown})</button>` : '');
+}
+function openSession(id) {
+  const s = state.sessions.find(x => x.id === id), t = totals(s.entries);
+  openSheet({
+    title: s.name,
+    body: `<p class="sub">${fmtDayLong(s.date)}<br>${[s.dur && fmtDur(s.dur), plural(t.sets, 'série', 'séries'), `${fmt(t.vol, 0)} kg de volume`].filter(Boolean).join(' · ')}</p>
+      ${s.note ? `<p style="overflow-wrap:anywhere">${esc(s.note)}</p>` : ''}
+      ${s.entries.map(en => `<section><h3>${esc(exName(en.exId))}</h3><ol class="detail">${en.sets.map((x, i) => `<li><span class="hint num" style="width:16px">${i + 1}</span><span class="v">${setText(x)}</span><span class="hint">${effortText(x.rir)}</span>${index().prs.has(x) ? prTag() : ''}</li>`).join('')}</ol></section>`).join('')}`,
+    foot: `<button class="btn main wide" data-act="sheet-val" data-val="edit">Editar treino</button><button class="btn quiet red wide" data-act="sheet-val" data-val="del">Apagar treino</button>`
+  }).done.then(async v => {
+    if (v === 'edit') editSession(id);
+    if (v === 'del') {
+      if (await confirmSheet({ title: 'Apagar este treino?', text: `${esc(s.name)}, ${fmtDay(s.date)}, com ${plural(t.sets, 'série', 'séries')}. Os recordes são recalculados.`, yes: 'Apagar treino', danger: true })) {
+        state.sessions = state.sessions.filter(x => x.id !== id); commit(); render(); toast('Treino apagado');
+      } else openSession(id);
+    }
+  });
+}
+function editSession(id) {
+  const s = state.sessions.find(x => x.id === id);
+  const ed = { name: s.name, date: s.date, min: String(Math.round(s.dur / 60)), note: s.note, entries: s.entries.map(en => ({ exId: en.exId, reps: '', rest: null, sets: en.sets.map(x => ({ w: plain(x.w), r: String(x.r), rir: x.rir, done: true })) })) };
+  const orig = JSON.stringify(ed);
+  const sh = openSheet({
+    title: 'Editar treino', full: true, foot: '<button class="btn main wide" data-act="s-save">Guardar alterações</button>',
+    guard: async () => JSON.stringify(ed) === orig || confirmSheet({ title: 'Sair sem guardar?', text: 'As alterações a este treino perdem-se.', yes: 'Sair sem guardar', no: 'Continuar a editar', danger: true })
+  });
+  const ctx = ctxs.edit = {
+    live: false, entries: ed.entries, cur: null, ed, save: dropUndo,
+    paint() {
+      const b = sh.body(), y = b.scrollTop;
+      b.innerHTML = `<div class="field"><label for="se-name">Nome</label><input class="in" id="se-name" data-in="se" data-f="name" maxlength="40" value="${esc(ed.name)}" autocomplete="off"></div>
+        <div class="wform"><div class="field"><label for="se-date">Data</label><input class="in" type="date" id="se-date" data-in="se" data-f="date" value="${ed.date}" max="${isoDay()}"></div>
+        <div class="field"><label for="se-min">Duração (min)</label><input class="in" id="se-min" data-in="se" data-f="min" inputmode="numeric" maxlength="4" value="${esc(ed.min)}" autocomplete="off"></div></div>
+        <div class="stack" data-ctx="edit" style="margin:0 -8px">${entriesHTML(ctx)}<button class="btn wide" data-act="ex-add">${icon('plus')}Adicionar exercício</button></div>
+        <div class="field"><label for="se-note">Nota</label><textarea class="in" id="se-note" data-in="se" data-f="note" maxlength="500">${esc(ed.note)}</textarea></div>`;
+      b.scrollTop = y;
+    },
+    snapshot() { const j = JSON.stringify(ed.entries); return () => { ed.entries = ctx.entries = JSON.parse(j); ctx.cur = null; if (!sh.closed) ctx.paint(); }; },
+    commit() {
+      if (!validDay(ed.date) || ed.date > isoDay()) return toast('Escolhe uma data válida, até hoje.', { kind: 'err' });
+      for (let e = 0; e < ed.entries.length; e++) for (let i = 0; i < ed.entries[e].sets.length; i++) if (!settle(ctx, e, i)) return showPanel();
+      const entries = ed.entries.map(en => ({ exId: en.exId, sets: en.sets.map(readSet) })).filter(en => en.sets.length);
+      if (!entries.length) return toast('O treino precisa de pelo menos uma série. Para o eliminar, usa «Apagar treino».', { kind: 'err', ms: 5000 });
+      const [y, m, d] = parts(ed.date), at = new Date(s.start); at.setFullYear(y, m - 1, d);
+      const next = { id, rid: s.rid, name: ed.name.trim() || 'Treino', start: at.getTime(), date: ed.date, dur: Math.min(1440, parseReps(ed.min) ?? 0) * 60, note: ed.note.trim(), entries };
+      state.sessions = state.sessions.filter(x => x.id !== id).concat(next);
+      commit(); sh.close(); render(); toast('Treino atualizado');
+    }
+  };
+  ctx.paint();
+  sh.done.then(() => { ctxs.edit = null; });
+}
+
+/* ---------- Gráficos (Chart.js por CDN; se falhar, o resto da app continua) ---------- */
+const Charts = {
+  SRC: 'https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js',
+  SRI: 'sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ',
+  status: 'idle', live: [],
+  load() {
+    if (this.status === 'loading' || this.status === 'ok') return;
+    this.status = 'loading';
+    const s = document.createElement('script');
+    const end = ok => { if (this.status !== 'loading') return; clearTimeout(timer); this.status = ok && window.Chart ? 'ok' : 'fail'; if (this.status === 'fail') s.remove(); this.draw(); };
+    const timer = setTimeout(() => end(false), 12000);
+    Object.assign(s, { src: this.SRC, integrity: this.SRI, crossOrigin: 'anonymous', async: true, onload: () => end(true), onerror: () => end(false) });
+    document.head.append(s);
+  },
+  destroy() { this.live.forEach(c => c.destroy()); this.live = []; },
+  draw() {
+    this.destroy();
+    const w = $('#chart-w'), x = $('#chart-x');
+    if (w) this.weight(w);
+    if (x) this.exercise(x);
+  },
+  /* Devolve um canvas pronto a usar, ou mostra a mensagem adequada. */
+  canvas(box, points, label) {
+    if (!points) { box.innerHTML = '<div class="off"><p>Sem registos neste período.</p></div>'; return null; }
+    if (this.status !== 'ok') {
+      box.innerHTML = this.status === 'fail' ? '<div class="off" role="status"><p>Gráfico indisponível sem ligação à internet. Os teus registos estão guardados.</p><button class="btn slim" data-act="chart-retry">Tentar de novo</button></div>' : '<div class="off"><p>A carregar o gráfico…</p></div>';
+      return null;
+    }
+    box.innerHTML = `<canvas role="img" aria-label="${esc(label)}"></canvas>`;
+    return $('canvas', box);
+  },
+  /* Gradiente por baixo da linha, da cor da série até transparente */
+  fade: rgb => ({ chart }) => {
+    const a = chart.chartArea; if (!a) return 'transparent';
+    const g = chart.ctx.createLinearGradient(0, a.top, 0, a.bottom);
+    g.addColorStop(0, `rgba(${rgb}, .42)`); g.addColorStop(.6, `rgba(${rgb}, .12)`); g.addColorStop(1, `rgba(${rgb}, 0)`);
+    return g;
+  },
+  options(min, max, title, line) {
+    const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim();
+    const font = { family: v('--font'), size: 13 }, year = max - min > 300;
+    return {
+      responsive: true, maintainAspectRatio: false, animation: matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 250 },
+      interaction: { mode: 'index', axis: 'x', intersect: false }, layout: { padding: { top: 8, right: 10 } },
+      scales: {
+        x: {
+          type: 'linear', min, max, grid: { display: false }, border: { color: v('--line') },
+          ticks: { color: v('--ink-2'), font, maxRotation: 0, autoSkip: false, callback: n => { const [y, m, d] = parts(dayIso(n)); return year ? `${MON[m - 1]} ${String(y).slice(2)}` : `${d} ${MON[m - 1]}`; } },
+          afterBuildTicks: ax => { const step = Math.max(1, Math.ceil((max - min) / 4)), t = []; for (let n = max; n >= min; n -= step) t.unshift({ value: n }); ax.ticks = t; }
+        },
+        y: { grace: '6%', grid: { color: v('--line') }, border: { display: false }, ticks: { color: v('--ink-2'), font, maxTicksLimit: 6, callback: n => fmt(n, 1) } }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(13, 19, 36, .95)', borderColor: 'rgba(255, 255, 255, .2)', borderWidth: 1, titleColor: v('--ink'), bodyColor: v('--ink'), titleFont: { ...font, weight: 700 }, bodyFont: font, padding: 10, cornerRadius: 14, boxPadding: 6, boxWidth: 10, boxHeight: 10, caretSize: 0,
+          callbacks: { title: i => title(i[0]), label: line, labelColor: i => ({ borderColor: 'transparent', backgroundColor: i.dataset.tone, borderRadius: 5 }) }
+        }
+      }
+    };
+  },
+  range(days) {
+    const today = dayNum(isoDay());
+    if (ui.period !== 'all') return [today - +ui.period + 1, today];
+    return days[0] === days.at(-1) ? [days[0] - 3, days[0] + 3] : [days[0], days.at(-1)];
+  },
+  weight(box) {
+    const a = weightSeries().filter(w => inPeriod(w.date));
+    const cv = this.canvas(box, a.length, `Peso corporal e média de 7 dias, ${a.length} registos.`);
+    if (!cv) return;
+    const [min, max] = this.range(a.map(w => w.n));
+    this.live.push(new window.Chart(cv, {
+      type: 'line',
+      data: { datasets: [
+        { label: 'Peso', data: a.map(w => ({ x: w.n, y: w.kg })), showLine: false, pointRadius: a.length > 60 ? 2.5 : 4, pointHoverRadius: 6, tone: '#b6c0d1', pointBackgroundColor: 'rgba(201, 209, 222, .72)', pointHoverBackgroundColor: '#fff', pointBorderWidth: 0, clip: 10, order: 1 },
+        { label: 'Média 7 dias', data: a.map(w => ({ x: w.n, y: w.avg })), tone: '#38bdf8', borderColor: '#38bdf8', fill: 'start', backgroundColor: this.fade('56, 189, 248'), borderWidth: 3, pointRadius: a.length === 1 ? 4 : 0, pointHoverRadius: 6, pointBackgroundColor: '#38bdf8', pointHoverBackgroundColor: '#38bdf8', pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2, tension: .25, clip: 10, order: 2 }
+      ] },
+      options: this.options(min, max, i => fmtDay(a[i.dataIndex].date), i => `${i.dataset.label}: ${fmtKg(i.parsed.y)} kg`)
+    }));
+  },
+  exercise(box) {
+    const all = index().hist.get(ui.exId) || [], key = index().best.get(ui.exId)?.load.w === 0 ? 'reps' : ui.metric, m = METRICS[key];
+    const a = all.filter(h => inPeriod(h.date)), top = a.reduce((b, h) => !b || h[key] > b[key] ? h : b, null);
+    $('#x-legend').innerHTML = top ? `<span><i></i>${m.label} por treino (${m.unit})</span><span><i class="best"></i>Melhor: ${fmt(top[key], m.d)} ${m.unit}, ${fmtDay(top.date)}</span>` : '';
+    const cv = this.canvas(box, a.length, `${m.label} de ${exName(ui.exId)}, ${a.length} treinos.`);
+    if (!cv) return;
+    const [min, max] = this.range(a.map(h => dayNum(h.date)));
+    this.live.push(new window.Chart(cv, {
+      type: 'line',
+      data: { datasets: [{
+        label: m.label, data: a.map(h => ({ x: dayNum(h.date), y: h[key] })), tone: '#a78bfa', borderColor: '#a78bfa', fill: 'start', backgroundColor: this.fade('139, 92, 246'), borderWidth: 3, tension: 0, clip: 12,
+        pointRadius: a.map(h => h === top ? 7 : a.length > 40 ? 2.5 : 4), pointHoverRadius: 7, pointBackgroundColor: a.map(h => h === top ? '#fbbf24' : '#a78bfa'), pointHoverBackgroundColor: a.map(h => h === top ? '#fbbf24' : '#a78bfa'), pointBorderColor: '#141a30', pointHoverBorderColor: '#fff', pointBorderWidth: 2
+      }] },
+      options: this.options(min, max, i => fmtDay(a[i.dataIndex].date), i => { const h = a[i.dataIndex]; return [`${m.label}: ${fmt(h[key], m.d)} ${m.unit}`, ...(key === 'reps' ? [] : [`Melhor série: ${setText(h.top)}`])]; })
+    }));
+  }
+};
+
+/* ==========================================================================
+   9. SEPARADOR DADOS & BACKUP
+   ========================================================================== */
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isInstalled = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const installHint = () => !isIOS || isInstalled ? '' : `<section class="card" style="margin-top:14px"><h3>Instala antes de começares</h3>
+  <p class="sub" style="margin-top:6px">No Safari, toca em Partilhar e depois em «Adicionar ao ecrã principal». A app instalada guarda os dados à parte do Safari, por isso regista sempre a partir do ícone.</p></section>`;
+
+function dataView() {
+  const s = state.settings, bytes = Disk.bytes(), pct = Math.min(100, bytes / QUOTA * 100), broken = Disk.get(BROKEN_KEY);
+  const size = bytes < 1048576 ? `${fmt(bytes / 1024, 0)} KB` : `${fmt(bytes / 1048576, 1)} MB`;
+  return `<h1>Dados & Backup</h1>
+    <section class="card stack">
+      <div><h2>Backup</h2><p class="sub" style="margin-top:4px">${s.lastBackup ? `Último backup: ${ago(s.lastBackup)}.` : 'Ainda não fizeste nenhum backup.'} Os dados só existem neste dispositivo.</p></div>
+      <button class="btn main wide" data-act="export-json">Exportar backup (JSON)</button>
+      <button class="btn wide" data-act="import-pick">Importar backup</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </section>
+    <section class="section"><h2>Tabelas para Excel</h2><div class="card stack">
+      <p class="sub">CSV com ponto e vírgula e vírgula decimal, como o Excel em português espera.</p>
+      <div class="row"><button class="btn grow" data-act="csv-weights" ${state.weights.length ? '' : 'disabled style="opacity:.4"'}>Pesos</button><button class="btn grow" data-act="csv-sets" ${state.sessions.length ? '' : 'disabled style="opacity:.4"'}>Séries</button></div>
+    </div></section>
+    <section class="section"><h2>Preferências</h2><div class="card">
+      <div class="pref"><span class="sub">Descanso geral</span>${seg('rest-pref', [[60, '60 s'], [90, '90 s'], [120, '120 s'], [180, '180 s'], ...([60, 90, 120, 180, 0].includes(s.rest) ? [] : [[s.rest, clock(s.rest)]]), [0, 'Sem']], s.rest, 'Descanso geral')}</div>
+      <div class="pref"><span class="sub">Esforço de cada série</span>${seg('effort-pref', [['rir', 'RIR'], ['rpe', 'RPE'], ['off', 'Não registar']], s.effort, 'Esforço')}
+        <p class="hint">RIR: repetições que ainda conseguias fazer. RPE: esforço até 10. São equivalentes (RPE&nbsp;=&nbsp;10&nbsp;−&nbsp;RIR).</p></div>
+      <div class="pref"><span class="sub">Aumento por toque (kg)</span>${seg('step-pref', [[0.5, '0,5'], [1, '1'], [1.25, '1,25'], [2.5, '2,5'], [5, '5']], s.step, 'Aumento por toque')}</div>
+      <div class="pref" style="gap:0">${switchHTML('sound', 'Som ao terminar o descanso', s.sound)}${switchHTML('wake', 'Manter o ecrã ligado no treino', s.wake)}</div>
+    </div></section>
+    <section class="section"><h2>Espaço usado</h2><div class="card">
+      <p><b class="num">${size}</b> <span class="sub">de cerca de 5 MB</span></p>
+      <div class="meter" role="meter" aria-label="Espaço usado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i class="${pct > 80 ? 'high' : ''}" style="width:${pct}%"></i></div>
+      <p class="hint">${plural(state.sessions.length, 'treino', 'treinos')}, ${plural(state.weights.length, 'peso', 'pesos')}, ${plural(state.routines.length, 'rotina', 'rotinas')}${draft ? ', 1 treino em curso' : ''}</p>
+      ${broken ? '<p class="sub" style="margin-top:12px">Foram encontrados dados danificados. Ficou guardada uma cópia do original.</p><button class="btn slim wide" style="margin-top:8px" data-act="broken-export">Exportar cópia original</button>' : ''}
+      <button class="btn quiet red wide" style="margin-top:12px" data-act="wipe" ${isEmpty() && !draft && !broken ? 'hidden' : ''}>Apagar todos os dados</button>
+    </div></section>${installHint()}`;
+}
+
+/* No iPhone usa a folha de partilha (Guardar em Ficheiros); noutros sítios, transferência normal. */
+async function deliver(name, text, type) {
+  const blob = new Blob([text], { type });
+  if (isIOS && navigator.canShare) {
+    const file = new File([blob], name, { type });
+    if (navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return true; }
+      catch (e) { if (e.name === 'AbortError') return false; }
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  return true;
+}
+async function exportJSON() {
+  const file = { app: APP_ID, schema: SCHEMA, exportedAt: new Date().toISOString(), data: state, draft };
+  if (!await deliver(`ginasio-backup-${isoDay()}.json`, JSON.stringify(file, null, 1), 'application/json')) return false;
+  state.settings.lastBackup = isoDay(); commit();
+  if (ui.tab === 'dados') render();
+  toast('Backup exportado');
+  return true;
+}
+/* CSV para Excel PT: BOM UTF-8, «;», vírgula decimal, CRLF; textos que parecem fórmulas são neutralizados. */
+const csvNum = (n, d = 2) => n === null || n === undefined ? '' : String(+n.toFixed(d)).replace('.', ',');
+const csvText = t => { const s = String(t ?? ''), safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s; return /[";\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe; };
+const csv = rows => '\ufeff' + rows.map(r => r.join(';')).join('\r\n') + '\r\n';
+const csvWeights = () => csv([['Data', 'Peso (kg)', 'Média 7 dias (kg)', 'Nota'], ...weightSeries().map(w => [w.date, csvNum(w.kg), csvNum(w.avg), csvText(w.note)])]);
+function csvSets() {
+  const rows = [['Data', 'Hora', 'Treino', 'Exercício', 'Série', 'Peso (kg)', 'Repetições', 'RIR', 'RPE', '1RM estimado (kg)', 'Volume (kg)', 'Recorde', 'Nota do treino']];
+  for (const s of state.sessions) {
+    const at = new Date(s.start);
+    for (const en of s.entries) en.sets.forEach((x, i) => {
+      const pr = index().prs.get(x);
+      rows.push([s.date, `${pad(at.getHours())}:${pad(at.getMinutes())}`, csvText(s.name), csvText(exName(en.exId)), i + 1, csvNum(x.w), x.r, csvNum(x.rir), x.rir === null ? '' : csvNum(10 - x.rir), csvNum(e1rm(x.w, x.r), 1), csvNum(x.w * x.r), pr ? [pr.load && 'Carga', pr.rm && '1RM'].filter(Boolean).join(' + ') : '', csvText(s.note)]);
+    });
+  }
+  return csv(rows);
+}
+
+function mergeState(inc) {
+  const out = clone(state), byId = new Set(out.exercises.map(x => x.id)), byName = new Map(out.exercises.map(x => [norm(x.name), x.id])), map = new Map();
+  for (const x of inc.exercises) {
+    const id = byId.has(x.id) ? x.id : byName.get(norm(x.name));
+    map.set(x.id, id || x.id);
+    if (!id) out.exercises.push(x);
+  }
+  const add = (key, field) => { const have = new Set(out[key].map(x => x[field])), fresh = inc[key].filter(x => !have.has(x[field])); out[key].push(...fresh.map(x => { const c = clone(x); (c.items || c.entries || []).forEach(i => { i.exId = map.get(i.exId); }); return c; })); return fresh.length; };
+  const added = { routines: add('routines', 'id'), sessions: add('sessions', 'id'), weights: add('weights', 'date') };
+  sortState(out);
+  return { state: out, added, map };
+}
+async function importFile(file) {
+  let inc, raw;
+  try {
+    if (file.size > 20 * 1024 * 1024) throw new Error('grande');
+    raw = JSON.parse(await file.text());
+    if (raw?.app !== APP_ID) throw new Error('formato');
+    if (raw.schema > SCHEMA) throw new Error('versao');
+    inc = Clean.state(raw.data);
+  } catch (e) {
+    const text = { versao: 'Este backup foi feito com uma versão mais recente da app.', grande: 'O ficheiro é demasiado grande para ser um backup desta app.' }[e.message] || 'Escolhe um ficheiro «ginasio-backup-….json» exportado por esta app.';
+    return void openSheet({ title: 'Não foi possível ler o ficheiro', body: `<p class="sub">${text} Os teus dados não foram alterados.</p>`, foot: '<button class="btn main wide" data-act="sheet-close">Fechar</button>' });
+  }
+  const s = inc.state, incDraft = Clean.draft(raw.draft, inc.exMap, s), here = !isEmpty() || !!draft, m = mergeState(s);
+  const lastOf = (l) => l.length ? fmtDay(l.at(-1).date) : '–', when = Date.parse(raw.exportedAt);
+  const rows = [['Rotinas', state.routines.length, s.routines.length], ['Exercícios', state.exercises.length, s.exercises.length], ['Treinos', state.sessions.length, s.sessions.length], ['Último treino', lastOf(state.sessions), lastOf(s.sessions)], ['Pesos', state.weights.length, s.weights.length], ['Último peso', lastOf(state.weights), lastOf(s.weights)], ['Treino em curso', draft ? 'Sim' : 'Não', incDraft ? 'Sim' : 'Não']];
+  const v = await openSheet({
+    title: 'Importar backup',
+    body: `<p class="sub" style="overflow-wrap:anywhere">${esc(file.name)}${Number.isFinite(when) ? `, criado em ${fmtDay(isoDay(new Date(when)))}` : ''}</p>
+      <table><thead><tr><th></th><th>Aqui</th><th>No ficheiro</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+      ${inc.dropped ? `<p class="sub">${plural(inc.dropped, 'registo inválido será ignorado', 'registos inválidos serão ignorados')}.</p>` : ''}
+      ${here ? `<p class="sub"><b>Juntar</b> acrescenta ${plural(m.added.routines, 'rotina', 'rotinas')}, ${plural(m.added.sessions, 'treino', 'treinos')} e ${plural(m.added.weights, 'peso', 'pesos')}, sem mexer no que já tens.</p>` : ''}`,
+    foot: here ? '<button class="btn main wide" data-act="sheet-val" data-val="merge">Juntar aos meus dados</button><button class="btn quiet red wide" data-act="sheet-val" data-val="replace">Substituir tudo…</button>'
+      : '<button class="btn main wide" data-act="sheet-val" data-val="replace">Importar</button>'
+  }).done;
+  if (!v) return;
+  if (v === 'replace' && here && !await confirmSheet({ title: 'Substituir todos os dados?', text: `Os ${plural(state.sessions.length, 'treino', 'treinos')} e ${plural(state.weights.length, 'peso', 'pesos')} que tens aqui são trocados pelos do ficheiro.${draft ? ' O treino em curso também se perde.' : ''}`, yes: 'Substituir tudo', danger: true, flip: true })) return;
+  const before = snapshotAll();
+  if (v === 'merge') {
+    const local = state.settings;
+    state = m.state; state.settings = local;
+    if (!draft && incDraft) { incDraft.entries.forEach(en => { en.exId = m.map.get(en.exId) || en.exId; }); draft = incDraft; }
+  } else { state = s; draft = incDraft; if (Number.isFinite(when)) state.settings.lastBackup = isoDay(new Date(when)); }
+  ui.cur = undefined;
+  if (!commit() || !saveDraft()) { before(); return toast('Sem espaço para importar. Ficou tudo como estava.', { kind: 'err', ms: 6000 }); }
+  render(); toast(v === 'merge' ? 'Backup junto aos teus dados' : 'Backup importado', { undo: before, ms: 10000 });
+}
+function snapshotAll() { const a = JSON.stringify(state), b = JSON.stringify(draft); return () => { state = JSON.parse(a); draft = JSON.parse(b); ui.cur = undefined; commit(); saveDraft(); render(); }; }
+
+async function wipe() {
+  const first = await openSheet({
+    title: 'Apagar todos os dados?',
+    body: `<p class="sub">Apaga ${plural(state.sessions.length, 'treino', 'treinos')}, ${plural(state.weights.length, 'peso', 'pesos')}, ${plural(state.routines.length, 'rotina', 'rotinas')}${draft ? ', o treino em curso' : ''} e as preferências deste dispositivo.</p>`,
+    foot: '<button class="btn main wide" data-act="sheet-val" data-val="backup">Exportar backup primeiro</button><button class="btn quiet red wide" data-act="sheet-val" data-val="go">Continuar sem backup</button>'
+  }).done;
+  if (!first || (first === 'backup' && !await exportJSON())) return;
+  // Segunda confirmação com os botões trocados, para um toque duplo cair em «Cancelar».
+  if (!await confirmSheet({ title: 'Tens a certeza?', text: 'Não é possível recuperar os dados sem um ficheiro de backup.', yes: 'Apagar tudo', danger: true })) return;
+  [KEY, DRAFT_KEY, BROKEN_KEY].forEach(k => Disk.del(k));
+  state = emptyState(); draft = null; _index = null; ui.cur = undefined; ui.exId = null; ui.query = '';
+  render(); toast('Dados apagados');
+}
+
+/* ---------- Dados de exemplo ---------- */
+function seed() {
+  if (!isEmpty()) return;
+  let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; // sempre os mesmos valores
+  const plan = [['Supino com barra', 60, 2.5, 3, 120], ['Remada com barra', 55, 2.5, 3, 120], ['Press militar', 35, 1.25, 3, null], ['Puxada à frente', 50, 2.5, 3, null], ['Curl bíceps', 12, 1, 2, 60]];
+  const ids = plan.map(([name]) => { const id = ensureExercise(name); state.exercises.find(x => x.id === id).demo = true; return id; });
+  const rid = uid();
+  state.routines.push({ id: rid, name: 'Upper (exemplo)', demo: true, items: plan.map((p, i) => ({ exId: ids[i], sets: p[3], reps: '8-10', rest: p[4] })) });
+  const today = dayNum(isoDay()), N = 18;
+  for (let k = 0; k < N; k++) {
+    const date = dayIso(today - 2 - (N - 1 - k) * 6), [y, m, d] = parts(date);
+    state.sessions.push({
+      id: uid(), rid, name: 'Upper (exemplo)', demo: true, date, start: new Date(y, m - 1, d, 18, 30).getTime(), dur: 3000 + Math.round(rnd() * 900), note: k === 9 ? 'Ombro um pouco preso no aquecimento.' : '',
+      entries: plan.map(([, base, inc, sets], i) => ({ exId: ids[i], sets: Array.from({ length: sets }, (_, s) => ({ w: base + inc * Math.floor(k / 3), r: 8 + k % 3 - (s === 2 && rnd() < .5 ? 1 : 0), rir: Math.max(0, 3 - s) })) }))
+    });
+  }
+  for (let n = 104; n >= 0; n--) if (n < 2 || rnd() < .62) state.weights.push({ date: dayIso(today - n), kg: Math.round((81.4 + n * .026 + (rnd() - .5) * 1.1) * 10) / 10, note: n === 0 ? 'Em jejum' : '', demo: true });
+  ui.exId = null; commit(); render(); window.scrollTo(0, 0); toast('Dados de exemplo carregados');
+}
+function clearDemo() {
+  const undo = snapshotAll();
+  for (const k of ['routines', 'sessions', 'weights']) state[k] = state[k].filter(x => !x.demo);
+  const used = new Set([...state.routines.flatMap(r => r.items), ...state.sessions.flatMap(s => s.entries), ...(draft?.entries || [])].map(x => x.exId));
+  state.exercises = state.exercises.filter(x => !x.demo || used.has(x.id)).map(({ id, name }) => ({ id, name }));
+  commit(); render(); window.scrollTo(0, 0); toast('Exemplo limpo', { undo });
+}
+
+/* ==========================================================================
+   10. DESENHO DO ECRÃ E EVENTOS
+   ========================================================================== */
+function noticesHTML() {
+  return (Disk.problem ? `<div class="notice warn" role="alert"><span class="grow">${Disk.problem === 'full' ? 'Sem espaço: as últimas alterações não ficaram guardadas. Exporta um backup em Dados e apaga treinos antigos.' : 'Este browser está a bloquear o armazenamento. O que registares perde-se ao fechar a página.'}</span></div>` : '')
+    + (hasDemo() && !(ui.tab === 'treino' && draft) ? '<div class="notice"><span class="grow">Estás a ver dados de exemplo.</span><button class="btn slim" data-act="clear-demo">Limpar exemplo</button></div>' : '');
+}
+function paintNotices() { const n = $('#notices'); if (n) n.innerHTML = noticesHTML(); }
+
+function render() {
+  const focusId = document.activeElement?.id;
+  Charts.destroy();
+  $('#app').innerHTML = `<div id="notices">${noticesHTML()}</div>${ui.tab === 'treino' ? (draft ? liveView() : homeView()) : ui.tab === 'progresso' ? progressView() : dataView()}`;
+  $$('nav.tabs button').forEach(b => b.dataset.tab === ui.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  $('nav.tabs').style.setProperty('--tab', ['treino', 'progresso', 'dados'].indexOf(ui.tab));
+  $('#nav-dot').hidden = !draft;
+  if (ui.tab === 'progresso') { Charts.load(); Charts.draw(); }
+  const f = focusId && !sheets.length && document.getElementById(focusId);
+  if (f && f !== document.activeElement && f.tagName === 'BUTTON') f.focus({ preventScroll: true });
+  Rest.tick(); Wake.sync();
+}
+
+const segs = {
+  sub(v) { ui.sub = v; render(); }, period(v) { ui.period = v; render(); }, metric(v) { ui.metric = v; render(); },
+  rest(v) { topSheet().rest.set(+v); }, 'it-rest'(v) { topSheet().item.rest(v); },
+  'rest-pref'(v) { state.settings.rest = +v; commit(); render(); },
+  'effort-pref'(v) { state.settings.effort = v; commit(); render(); },
+  'step-pref'(v) { state.settings.step = +v; commit(); render(); }
+};
+const actions = {
+  ...setActions,
+  tab(el) {
+    const to = el.dataset.tab;
+    if (to === ui.tab) return void window.scrollTo({ top: 0, behavior: 'smooth' });
+    ui.scroll[ui.tab] = window.scrollY; ui.tab = to; render(); window.scrollTo(0, ui.scroll[to] || 0); Motion.enter('tab');
+  },
+  seg(el) {
+    const { name, val } = el.dataset, from = $('[aria-pressed="true"]', el.parentElement)?.getBoundingClientRect();
+    segs[name](val);
+    Motion.seg(from, $(`[data-act="seg"][data-name="${name}"][data-val="${val}"]`, topSheet()?.el || document));
+    if (name === 'sub') Motion.enter('sub');
+  },
+  toggle(el) { const n = el.dataset.name; state.settings[n] = !state.settings[n]; commit(); if (n === 'sound') Sound.unlock(); topSheet()?.repaint ? topSheet().repaint() : render(); },
+  'sheet-close'() { topSheet()?.tryClose(); },
+  'sheet-val'(el) { topSheet()?.close(el.dataset.val); },
+
+  'routine-new'() { editRoutine(null); },
+  'routine-edit'(el) { editRoutine(el.dataset.id); },
+  'routine-menu'(el) {
+    const r = state.routines.find(x => x.id === el.dataset.id);
+    menuSheet(r.name, [
+      { icon: 'pencil', label: 'Editar', run: () => editRoutine(r.id) },
+      { icon: 'copy', label: 'Duplicar', run: () => {
+        const names = new Set(state.routines.map(x => x.name)); let name = `${r.name} (cópia)`.slice(0, 40), n = 2;
+        while (names.has(name)) name = `${r.name} (cópia ${n++})`.slice(-40);
+        state.routines.splice(state.routines.indexOf(r) + 1, 0, { id: uid(), name, items: clone(r.items) }); commit(); render(); toast('Rotina duplicada');
+      } },
+      { icon: 'trash', label: 'Apagar', danger: true, run: async () => {
+        if (!await confirmSheet({ title: `Apagar «${r.name}»?`, text: 'Os treinos já feitos com esta rotina ficam no histórico.', yes: 'Apagar rotina', danger: true })) return;
+        state.routines = state.routines.filter(x => x.id !== r.id); commit(); render(); toast('Rotina apagada');
+      } }
+    ]);
+  },
+  'routine-save': saveRoutine,
+  'r-chip'(el) { rEd.name = el.dataset.name; paintRoutine(); },
+  'r-item'(el) { editItem(+el.dataset.i); },
+  'r-move'(el) { const i = +el.dataset.i, j = i + +el.dataset.d; [rEd.items[i], rEd.items[j]] = [rEd.items[j], rEd.items[i]]; paintRoutine(); },
+  'r-menu'(el) {
+    const i = +el.dataset.i, it = rEd.items[i];
+    menuSheet(it.name, [
+      { icon: 'pencil', label: 'Editar', run: () => editItem(i) },
+      { icon: 'copy', label: 'Duplicar', run: () => { rEd.items.splice(i + 1, 0, { ...it }); paintRoutine(); } },
+      { icon: 'trash', label: 'Remover da rotina', danger: true, run: () => { rEd.items.splice(i, 1); paintRoutine(); toast(`${it.name} removido`, { undo: () => { if (rEd) { rEd.items.splice(i, 0, it); paintRoutine(); } } }); } }
+    ]);
+  },
+  async 'r-add'() { const x = await pickExercise('Adicionar exercício'); if (x && rEd) { rEd.items.push({ exId: x.id, name: x.name, sets: 3, reps: '8-12', rest: null }); paintRoutine(); const b = rEd.sheet.body(); b.scrollTop = b.scrollHeight; } },
+  'it-sets'(el) { topSheet().item.sets(+el.dataset.d); },
+  'it-save'() { topSheet().item.save(); },
+
+  start(el) { startWorkout(state.routines.find(r => r.id === el.dataset.id)); },
+  'start-free'() { startWorkout(null); },
+  finish: finishWorkout,
+  async discard() { if (await confirmSheet({ title: 'Descartar este treino?', text: 'As séries registadas neste treino perdem-se.', yes: 'Descartar treino', no: 'Continuar treino', danger: true })) { endDraft(); toast('Treino descartado'); } },
+  'rest-sheet'() { restSheet(); },
+  'rest-step'(el) { const r = topSheet().rest; r.set(r.value() + +el.dataset.d); },
+  'rest-now'() { const s = topSheet().rest.value(); if (!s) return toast('Escolhe uma duração primeiro.'); topSheet().close(); Rest.start(s, 'Descanso'); },
+  'rest-adj'(el) { Rest.adjust(+el.dataset.d); },
+  'rest-stop'() { Rest.stop(); },
+  'sound-test'() { Sound.unlock(); Sound.beep(); Rest.flash(); },
+
+  'w-step'(el) {
+    const cur = parseNum(ui.w.kg) ?? state.weights.find(w => w.date === ui.w.date)?.kg ?? state.weights.at(-1)?.kg ?? 70;
+    ui.w.kg = plain(Math.max(20, Math.min(400, cur + +el.dataset.d))); $('#w-kg').value = ui.w.kg;
+  },
+  'w-all'() { ui.allWeights = true; render(); },
+  'w-edit'(el) { editWeight(el.dataset.date); },
+  'we-save'() { topSheet().weight.save(); },
+  'we-del'() { topSheet().weight.del(); },
+  's-open'(el) { openSession(el.dataset.id); },
+  's-save'() { ctxs.edit.commit(); },
+  'h-more'() { ui.shown += 20; $('#h-list').innerHTML = historyList(); },
+  'chart-retry'() { Charts.status = 'idle'; Charts.load(); Charts.draw(); },
+
+  'export-json': exportJSON,
+  'import-pick'() { $('#import-file').click(); },
+  async 'csv-weights'() { if (await deliver(`ginasio-pesos-${isoDay()}.csv`, csvWeights(), 'text/csv')) toast('Tabela de pesos exportada'); },
+  async 'csv-sets'() { if (await deliver(`ginasio-series-${isoDay()}.csv`, csvSets(), 'text/csv')) toast('Tabela de séries exportada'); },
+  'broken-export'() { deliver(`ginasio-dados-originais-${isoDay()}.txt`, Disk.get(BROKEN_KEY) || '', 'text/plain'); },
+  wipe, seed, 'clear-demo': clearDemo
+};
+/* Escrever nunca redesenha a lista: só guarda. Assim o teclado não fecha e os toques não se perdem. */
+const inputs = {
+  set(el) { const c = ctxOf(el); c.entries[+el.dataset.e].sets[+el.dataset.s][el.dataset.f] = el.value; c.save(); },
+  'draft-note'(el) { draft.note = el.value; saveDraft(); },
+  pick(el) { paintPick(el.value); },
+  'r-name'(el) { rEd.name = el.value; $('#r-chips').hidden = !!el.value; },
+  se(el) { ctxs.edit.ed[el.dataset.f] = el.value; },
+  'w-kg'(el) { ui.w.kg = el.value; }, 'w-note'(el) { ui.w.note = el.value; },
+  'w-date'(el) { if (validDay(el.value)) { ui.w.date = el.value; render(); } },
+  'x-sel'(el) { ui.exId = el.value; render(); },
+  'h-q'(el) { ui.query = el.value; ui.shown = 20; $('#h-list').innerHTML = historyList(); }
+};
+
+function guarded(fn, ...args) {
+  const oops = e => { console.error(e); toast('Algo correu mal. O que já estava guardado mantém-se.', { kind: 'err' }); };
+  try { const r = fn(...args); if (r && r.catch) r.catch(oops); } catch (e) { oops(e); }
+}
+document.addEventListener('touchstart', () => {}, { passive: true }); // sem isto, o Safari do iOS ignora :active nos botões
+document.addEventListener('click', e => {
+  const el = e.target.closest?.('[data-act]');
+  if (draft || el?.dataset.act === 'start') Sound.unlock();
+  if (el && !el.disabled && actions[el.dataset.act]) guarded(actions[el.dataset.act], el);
+});
+document.addEventListener('input', e => { const el = e.target.closest?.('[data-in]'); if (el) guarded(inputs[el.dataset.in], el); });
+document.addEventListener('change', e => { if (e.target.id === 'import-file') { const f = e.target.files[0]; e.target.value = ''; if (f) guarded(importFile, f); } });
+document.addEventListener('focusin', e => { if (e.target.matches?.('.stepper input')) setTimeout(() => { try { e.target.select(); } catch { /* sem seleção */ } }, 0); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('input[data-in="set"]')) e.target.blur(); });
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.dataset.form === 'weight') guarded(() => {
+    const had = state.weights.some(w => w.date === ui.w.date);
+    if (putWeight(ui.w.date, parseNum(ui.w.kg), ui.w.note)) { ui.w = { date: isoDay(), kg: '', note: '' }; document.activeElement?.blur(); render(); toast(had ? 'Peso atualizado' : 'Peso guardado'); }
+  });
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { Rest.tick(); Wake.sync(); } else if (draft) saveDraft(); });
+window.addEventListener('online', () => { if (Charts.status === 'fail') { Charts.status = 'idle'; if (ui.tab === 'progresso') { Charts.load(); Charts.draw(); } } });
+window.addEventListener('storage', e => { if (e.key === KEY || e.key === DRAFT_KEY || e.key === null) { loadAll(); ui.cur = undefined; render(); } }); // outra janela alterou os dados
+
+setInterval(() => { if (!draft) return; const el = $('#elapsed'); if (el) el.textContent = clock((Date.now() - draft.start) / 1000); if (draft.timer) Rest.tick(); }, 250);
+
+loadAll();
+render();
+})();
+</script>
+</body>
+</html>
